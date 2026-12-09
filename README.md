@@ -7,6 +7,7 @@ Zeigt das Zusammenspiel von CLAUDE.md, Skills und Agents. Alle Daten sind erfund
 CLAUDE.md                          ← Regeln, gelten immer
 eingang/                           ← 5 Kundenmails
 entwuerfe/                         ← Antwortentwürfe (schreibt Claude)
+intern/                            ← Notizen für Vertrieb + Buchhaltung
 projekte/                          ← 2 Projekt-Updates
 berichte/                          ← Berichte (schreibt Claude)
 .claude/
@@ -16,13 +17,15 @@ berichte/                          ← Berichte (schreibt Claude)
 │   └── statusbericht/SKILL.md     ← Statusbericht aus Updates
 └── agents/                        ← WER es macht oder prüft
     ├── pruefer.md                 ← prüft Entwürfe, nur lesen
+    ├── angebot.md                 ← Vertrieb: bereitet Angebote vor
+    ├── buchhaltung.md             ← prüft Rechnungsrückfragen
     └── projektleitung.md          ← bewertet Projekte, nur lesen
 ```
 
 ## Zusammenspiel
 | Skill | nutzt Agent | Ergebnis |
 |---|---|---|
-| mail-antwort | pruefer | geprüfte Entwürfe in entwuerfe/ |
+| mail-antwort | angebot, buchhaltung, pruefer | Entwürfe in entwuerfe/, Notizen in intern/ |
 | statusbericht | projektleitung | Bericht in berichte/ |
 | wochenuebersicht | – | Auswertung in berichte/ |
 
