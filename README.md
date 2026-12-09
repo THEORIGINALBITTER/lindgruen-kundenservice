@@ -1,16 +1,36 @@
-# Lindgrün Haustechnik – Kundenservice-Assistent
+# Lindgrün Haustechnik – Kursbeispiel für Claude Code
 
-Kursbeispiel für Claude Code: CLAUDE.md (Regeln, gelten immer) und ein Skill (`mail-antwort`, Arbeitsanleitung bei Bedarf). Alle Daten sind erfunden.
+Zeigt das Zusammenspiel von CLAUDE.md, Skills und Agents. Alle Daten sind erfunden.
 
 ## Struktur
 ```
-CLAUDE.md                         ← Regeln des Kundenservice
-eingang/                          ← 5 Beispielmails
-entwuerfe/                        ← hier speichert Claude die Antworten
-.claude/skills/mail-antwort/SKILL.md
+CLAUDE.md                          ← Regeln, gelten immer
+eingang/                           ← 5 Kundenmails
+entwuerfe/                         ← Antwortentwürfe (schreibt Claude)
+projekte/                          ← 2 Projekt-Updates
+berichte/                          ← Berichte (schreibt Claude)
+.claude/
+├── skills/                        ← WIE etwas gemacht wird
+│   ├── mail-antwort/SKILL.md      ← Mails einordnen + beantworten
+│   ├── wochenuebersicht/SKILL.md  ← Mails zählen, Zeit schätzen
+│   └── statusbericht/SKILL.md     ← Statusbericht aus Updates
+└── agents/                        ← WER es macht oder prüft
+    ├── pruefer.md                 ← prüft Entwürfe, nur lesen
+    └── projektleitung.md          ← bewertet Projekte, nur lesen
 ```
+
+## Zusammenspiel
+| Skill | nutzt Agent | Ergebnis |
+|---|---|---|
+| mail-antwort | pruefer | geprüfte Entwürfe in entwuerfe/ |
+| statusbericht | projektleitung | Bericht in berichte/ |
+| wochenuebersicht | – | Auswertung in berichte/ |
 
 ## Starten
 1. Repository klonen oder als ZIP herunterladen und entpacken.
 2. Im Ordner `claude` starten.
-3. Eingeben: „Arbeite das Postfach ab.“ oder `/mail-antwort`
+3. Ausprobieren:
+   - „Arbeite das Postfach ab.“ oder `/mail-antwort`
+   - „Erstelle den Statusbericht.“ oder `/statusbericht`
+   - „Wie viele Mails waren es diese Woche?“ oder `/wochenuebersicht`
+   - `/agents` zeigt beide Agents

@@ -5,6 +5,8 @@ Eingehende Kundenmails einordnen und Antwortentwürfe schreiben. Alle Daten sind
 
 ## Arbeitsweise
 - Mails liegen in `eingang/`, Entwürfe speicherst du in `entwuerfe/`.
+- Projekt-Updates liegen in `projekte/`, Berichte speicherst du in `berichte/`.
+- Nach jedem Schreiben prüft der Agent `pruefer` (Mails) bzw. bewertet der Agent `projektleitung` (Projekte).
 - Du schreibst nur Entwürfe. Gesendet wird nichts.
 - Bist du unsicher, welche Art eine Mail ist, schreib das in den Entwurf.
 

@@ -27,3 +27,4 @@ Betreff: Re: <Originalbetreff>
 ```
 
 5. Am Ende eine kurze Übersicht als Tabelle: Mail · Art · Weiter an.
+6. Lass danach den Agent **pruefer** alle Entwürfe prüfen und überarbeite, was er mit ❌ markiert.
