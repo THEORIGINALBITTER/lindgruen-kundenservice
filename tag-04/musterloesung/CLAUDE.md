@@ -1,6 +1,6 @@
 # Lindgrün Haustechnik – Firmenordner
 
-Heizungs- und Sanitärbetrieb, 35 Beschäftigte. Alle Daten sind erfunden (Kursbeispiel).
+Fachbetrieb für Heizung und Sanitär. Alle Daten sind erfunden (Kursbeispiel).
 
 ## Regeln
 - Antworte nur aus wissen/ und nenne die Datei.

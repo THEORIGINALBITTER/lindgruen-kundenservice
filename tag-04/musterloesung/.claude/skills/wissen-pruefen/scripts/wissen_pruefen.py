@@ -2,9 +2,10 @@
 
 Aufruf: python3 wissen_pruefen.py [ordner]   (Standard: wissen)
 Stand wird zuerst aus dem Dateinamen gelesen (Jahr wie 2026 oder Datum wie 2026-12),
-sonst aus der Zeile "Stand: TT.MM.JJJJ" in der Datei.
+sonst aus "Stand TT.MM.JJJJ" im Text (auch in Word-Dateien).
 """
 import re
+import zipfile
 import sys
 from datetime import date
 from pathlib import Path
@@ -20,10 +21,14 @@ def stand_aus_name(name):
 
 def stand_aus_text(pfad):
     try:
-        text = pfad.read_text(encoding="utf-8", errors="ignore")
-    except OSError:
+        if pfad.suffix.lower() == ".docx":
+            with zipfile.ZipFile(pfad) as z:
+                text = re.sub(r"<[^>]+>", " ", z.read("word/document.xml").decode("utf-8", "ignore"))
+        else:
+            text = pfad.read_text(encoding="utf-8", errors="ignore")
+    except (OSError, KeyError, zipfile.BadZipFile):
         return None
-    m = re.search(r"Stand:\s*(\d{1,2})\.(\d{1,2})\.(\d{4})", text)
+    m = re.search(r"Stand:?\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", text)
     return date(int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else None
 
 if not ordner.is_dir():

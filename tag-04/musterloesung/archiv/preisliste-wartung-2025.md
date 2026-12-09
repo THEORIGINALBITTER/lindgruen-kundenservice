@@ -1,8 +1,15 @@
-# Preisliste Wartung (ALT)
-Stand: 01.01.2025 · Verantwortlich: Büro
+Preisliste Wartung 2025
 
-## Wartungsvertrag Wärmepumpe
-179 € pro Jahr.
+Lindgrün Haustechnik GmbH (erfunden) · gültig ab 01.01.2025 · Stand
+01.12.2024
 
-## Wartungsvertrag Gastherme
-139 € pro Jahr.
+Alle Preise sind erfundene Übungswerte, Jahrespreise inklusive
+Umsatzsteuer.
+
+| **Tarif** | **Anlage**                       | **Preis pro Jahr** |
+|-----------|----------------------------------|--------------------|
+| W-GAS     | Gastherme und Gas-Brennwertgerät | 139 €              |
+| W-OEL     | Öl-Brennwertkessel               | 169 €              |
+| W-WP      | Wärmepumpe                       | 189 €              |
+
+Anfahrt pauschal 25 € pro Einsatz.

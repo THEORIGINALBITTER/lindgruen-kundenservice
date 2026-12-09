@@ -1,14 +1,15 @@
 # Tag 4 · Ordner, Wissen und RAG – Musterlösung
 
-Alle Daten sind erfunden (Demo-Fall Lindgrün). Die Wissensdateien hier sind ein **Beispiel**; sie ersetzen nicht das Lindgrün-Wissenspaket aus AZAV OS.
+Alle Daten sind erfunden (Demo-Fall Lindgrün). Grundlage ist das Lindgrün-Wissenspaket aus AZAV OS (sieben Word-Dateien). Die Originale liegen in `musterloesung/original-paket/`, sortiert und als Markdown in `wissen/`, `archiv/` und `nicht-in-wissen/`.
 
 ## Inhalt
 ```
 musterloesung/
 ├── CLAUDE.md                          ← Regeln inkl. „Antworte nur aus wissen/“
-├── wissen/                            ← 5 gültige Dateien mit Stand im Namen
+├── original-paket/                    ← die 7 Word-Dateien + LIESMICH, unverändert
+├── wissen/                            ← 5 gültige Dateien, als Markdown, mit Stand im Namen
 ├── archiv/preisliste-wartung-2025.md  ← Falle 1: alte Fassung
-├── nicht-in-wissen/urlaubsplanung-2026.md ← Falle 2: Personaldaten
+├── nicht-in-wissen/personal-urlaubsplanung-2027-01.md ← Falle 2: Personaldaten
 ├── projekte/testfragen.md             ← fünf Fragetypen mit Soll
 ├── ausgaben/                          ← hier schreibt Claude Protokolle hin
 └── .claude/skills/
@@ -35,3 +36,16 @@ musterloesung/
 
 Das Skript braucht nur Python 3, keine Zusatzpakete:
 `python3 .claude/skills/wissen-pruefen/scripts/wissen_pruefen.py wissen`
+
+## Umbenennung
+| Original | in der Musterlösung |
+|---|---|
+| Preisliste_Wartung_2026.docx | wissen/preisliste-wartung-2026.md |
+| Servicebedingungen_2026.docx | wissen/servicebedingungen-2026.md |
+| Notdienst_Regeln.docx | wissen/notdienst-regeln-2026-12.md (Stand aus dem Inhalt) |
+| Wartungsumfang_je_Anlage.docx | wissen/wartungsumfang-je-anlage-2026-12.md (Stand aus dem Inhalt) |
+| Team_und_Zustaendigkeiten.docx | wissen/team-und-zustaendigkeiten-2026-12.md (Stand aus dem Inhalt) |
+| Preisliste_Wartung_2025.docx | archiv/ (veraltet) |
+| Personal_Urlaubsplanung_Januar.docx | nicht-in-wissen/ (vertraulich) |
+
+Hinweis: Word-Dateien als Markdown in wissen/ abzulegen ist eine Empfehlung, keine Pflicht. Claude liest Markdown direkt und zuverlässig.

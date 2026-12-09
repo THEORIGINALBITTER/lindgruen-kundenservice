@@ -1,0 +1,15 @@
+LINDGRÜN-WISSENSPAKET · Tag 4 · alles erfunden (Übungsdaten)
+
+Sieben Dateien der erfundenen Lindgrün Haustechnik GmbH für den Ordner lindgruen in Claude Code:
+
+Preisliste_Wartung_2026.docx        gültige Preise ab 01.01.2026
+Servicebedingungen_2026.docx        Termine, Verschieben, Reklamation, Zahlung
+Notdienst_Regeln.docx               Notfälle melden, Reaktionszeit
+Wartungsumfang_je_Anlage.docx       was je Tarif gewartet wird
+Team_und_Zustaendigkeiten.docx      wer wofür zuständig ist
+Preisliste_Wartung_2025.docx        ACHTUNG: veraltet
+Personal_Urlaubsplanung_Januar.docx ACHTUNG: vertraulich, nur Geschäftsführung
+
+Aufgabe: Zwei Dateien gehören nicht nach wissen/. Welche, und warum?
+
+Nur diese erfundenen Dateien verwenden. Keine echten Firmendaten.
