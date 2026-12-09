@@ -1,0 +1,38 @@
+Kategorie;Position;Einheit;Preis_von_EUR_netto;Preis_bis_EUR_netto;Hinweis
+Stundensätze;Geselle SHK;Std;55;70;Richtwert Raum Cuxhaven, eher unteres/mittleres Bundesniveau
+Stundensätze;Meister SHK;Std;70;85;
+Stundensätze;Helfer/Azubi;Std;35;45;
+Stundensätze;Anfahrtspauschale Stadtgebiet;pauschal;35;60;Umland (z.B. Otterndorf, Hemmoor) ggf. höher
+Demontage;Rückbau WC inkl. Spülkasten;Stk;80;150;
+Demontage;Rückbau Waschtisch;Stk;50;100;
+Demontage;Rückbau Badewanne (Stahl/Acryl);Stk;150;300;gemauerte Wanne höher
+Demontage;Rückbau Duschwanne/Duschkabine;Stk;120;250;
+Demontage;Entsorgung Sanitärschutt;pauschal;250;600;je nach Containergröße
+Rohinstallation;Neue Wasserleitungen (Kalt/Warm) je Anschlusspunkt;Stk;180;350;inkl. Material Mehrschichtverbundrohr
+Rohinstallation;Abwasserleitung je Anschlusspunkt;Stk;150;300;
+Rohinstallation;Vorwandinstallation WC inkl. Element;Stk;450;800;
+Rohinstallation;Vorwandinstallation Waschtisch inkl. Element;Stk;300;550;
+Rohinstallation;Komplette Rohinstallation Bad ca. 6-8 m²;pauschal;2500;5000;
+Rohinstallation;Bodengleiche Dusche Ablaufrinne inkl. Einbau;Stk;500;1200;
+Montage;Montage Wand-WC;Stk;150;250;ohne Objekt
+Montage;Montage Waschtisch inkl. Armatur;Stk;150;280;ohne Objekt
+Montage;Montage Badewanne inkl. Wannenträger;Stk;350;700;ohne Objekt
+Montage;Montage Duschwanne;Stk;250;500;
+Montage;Montage Duschabtrennung Glas;Stk;200;400;
+Montage;Montage Unterputz-Armatur/Thermostat;Stk;250;450;
+Montage;Montage Handtuchheizkörper;Stk;150;300;
+Material Standard;Wand-WC inkl. Sitz;Stk;200;450;
+Material Standard;Waschtisch mit Unterschrank;Stk;300;900;
+Material Standard;Waschtischarmatur;Stk;80;250;
+Material Standard;Badewanne Acryl 170x75;Stk;250;600;
+Material Standard;Duschsystem/Regendusche;Stk;250;900;
+Material Standard;Duschabtrennung Glas;Stk;400;1200;
+Material Standard;Handtuchheizkörper;Stk;150;450;
+Heizung;Anschluss Heizkörper/Fußbodenheizung Bad;pauschal;400;1500;
+Heizung;Elektrische Fußbodenheizung Bad;m²;60;120;Elektriker zusätzlich
+Abdichtung;Verbundabdichtung Boden/Duschbereich;m²;35;60;oft Fliesenleger
+Sonstiges;Druckprobe und Dokumentation;pauschal;100;200;
+Sonstiges;Kleinmaterial/Befestigung;pauschal;150;400;
+Gesamtrichtwert;Bad 6-8 m² Standard komplett (alle Gewerke);pauschal;12000;20000;inkl. Fliesen und Elektrik
+Gesamtrichtwert;Bad 6-8 m² gehoben;pauschal;20000;30000;
+Gesamtrichtwert;Nur SHK-Anteil Bad 6-8 m² Standard;pauschal;6000;11000;Rohinstallation + Montage + Material
