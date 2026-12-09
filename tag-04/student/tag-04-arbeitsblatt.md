@@ -62,7 +62,7 @@ RAG heißt: **Die KI schlägt erst im Firmenordner nach und antwortet dann mit Q
 
 ## Praxis 1 · Lindgrün-Ordner (13:00–14:30)
 
-**Material:** [Lindgrün-Wissenspaket herunterladen](https://github.com/THEORIGINALBITTER/lindgruen-kundenservice/raw/main/tag-04/student/Lindgruen-Wissenspaket.zip)
+**Material:** Lindgrün-Wissenspaket (ZIP) im Material von Tag 4 in AZAV OS
 
 **Vorbereitung:** Leeren Ordner `lindgruen` anlegen, das Paket hineinentpacken, Claude Code im Ordner starten.
 
