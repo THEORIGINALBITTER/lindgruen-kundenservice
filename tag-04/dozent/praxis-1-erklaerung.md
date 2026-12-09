@@ -2,7 +2,7 @@
 
 Die Teilnehmenden machen nach, was um 11:50 vorgeführt wurde. Ziel: Am Ende hat jede Person einen sortierten Firmenordner und weiß, ob Claude daraus richtig antwortet.
 
-Download Wissenspaket: https://github.com/THEORIGINALBITTER/lindgruen-kundenservice/raw/main/tag-04/Lindgruen-Wissenspaket.zip
+Download Wissenspaket: https://github.com/THEORIGINALBITTER/lindgruen-kundenservice/raw/main/tag-04/student/Lindgruen-Wissenspaket.zip
 
 ## 1. Ordner: „Macht nach, was ich vorhin gezeigt habe.“
 

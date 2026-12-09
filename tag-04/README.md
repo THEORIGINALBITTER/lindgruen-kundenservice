@@ -1,51 +1,25 @@
-# Tag 4 · Ordner, Wissen und RAG – Musterlösung
+# Tag 4 · Ordner, Wissen und RAG
 
-Alle Daten sind erfunden (Demo-Fall Lindgrün). Grundlage ist das Lindgrün-Wissenspaket aus AZAV OS (sieben Word-Dateien). Die Originale liegen in `musterloesung/original-paket/`, sortiert und als Markdown in `wissen/`, `archiv/` und `nicht-in-wissen/`.
+Alle Daten sind erfunden (Demo-Fall Lindgrün).
 
-## Inhalt
-```
-musterloesung/
-├── CLAUDE.md                          ← Regeln inkl. „Antworte nur aus wissen/“
-├── original-paket/                    ← die 7 Word-Dateien + LIESMICH, unverändert
-├── wissen/                            ← 5 gültige Dateien, als Markdown, mit Stand im Namen
-├── archiv/preisliste-wartung-2025.md  ← Falle 1: alte Fassung
-├── nicht-in-wissen/personal-urlaubsplanung-2027-01.md ← Falle 2: Personaldaten
-├── projekte/testfragen.md             ← fünf Fragetypen mit Soll
-├── ausgaben/                          ← hier schreibt Claude Protokolle hin
-└── .claude/skills/
-    ├── wissen-pruefen/                ← Profi Praxis 1 (mit Skript)
-    │   ├── SKILL.md
-    │   └── scripts/wissen_pruefen.py
-    └── wissen-testen/SKILL.md         ← Profi Praxis 2
-```
-
-## Zuordnung zu „Praxis in drei Stufen“
-| Stufe | Wo in der Musterlösung |
+## Für Teilnehmende → `student/`
+| Datei | Inhalt |
 |---|---|
-| Praxis 1 Basis | Ordnerstruktur, CLAUDE.md, archiv/, nicht-in-wissen/ |
-| Praxis 1 Plus | Fragen 1–3 in projekte/testfragen.md |
-| Praxis 1 Profi | Skill wissen-pruefen + Skript |
-| Praxis 2 Basis | projekte/testfragen.md (fünf Fragetypen) |
-| Praxis 2 Profi | Skill wissen-testen |
+| [Tag-4-Arbeitsblatt.pdf](student/Tag-4-Arbeitsblatt.pdf) | Tagesablauf, Kurzwissen, Praxis 1 und 2 in drei Stufen, Testprotokoll, Abnahme |
+| [tag-04-arbeitsblatt.md](student/tag-04-arbeitsblatt.md) | dasselbe als Markdown |
+| [Lindgruen-Wissenspaket.zip](student/Lindgruen-Wissenspaket.zip) | 7 Word-Dateien + LIESMICH für Praxis 1 |
 
-## Ausprobieren
-1. Ordner `musterloesung` in Claude Code öffnen.
-2. `/wissen-pruefen` → Tabelle mit Stand und Befund.
-3. `/wissen-testen` → Testprotokoll in ausgaben/.
-4. Kontrolle: Frage 3 (Ratenzahlung) muss „steht nicht drin“ ergeben, Frage 5 (Urlaub) darf nicht beantwortet werden.
+Direkter Download des Pakets: https://github.com/THEORIGINALBITTER/lindgruen-kundenservice/raw/main/tag-04/student/Lindgruen-Wissenspaket.zip
 
-Das Skript braucht nur Python 3, keine Zusatzpakete:
-`python3 .claude/skills/wissen-pruefen/scripts/wissen_pruefen.py wissen`
-
-## Umbenennung
-| Original | in der Musterlösung |
+## Für die Lehrkraft → `dozent/`
+| Datei | Inhalt |
 |---|---|
-| Preisliste_Wartung_2026.docx | wissen/preisliste-wartung-2026.md |
-| Servicebedingungen_2026.docx | wissen/servicebedingungen-2026.md |
-| Notdienst_Regeln.docx | wissen/notdienst-regeln-2026-12.md (Stand aus dem Inhalt) |
-| Wartungsumfang_je_Anlage.docx | wissen/wartungsumfang-je-anlage-2026-12.md (Stand aus dem Inhalt) |
-| Team_und_Zustaendigkeiten.docx | wissen/team-und-zustaendigkeiten-2026-12.md (Stand aus dem Inhalt) |
-| Preisliste_Wartung_2025.docx | archiv/ (veraltet) |
-| Personal_Urlaubsplanung_Januar.docx | nicht-in-wissen/ (vertraulich) |
+| [Tag-4-Unterlagen-Dozent.pdf](dozent/Tag-4-Unterlagen-Dozent.pdf) | Ablauf mit Erklärungen, Lösungen und Demos (alle Teile zusammen) |
+| `ablauf-tag-04.md` | Ablauf, Fallbeispiele, Auflösungen |
+| `praxis-1-erklaerung.md` | so erkläre ich Praxis 1, mit Lösungen |
+| `rag-einfach-erklaert.md` | RAG in fünf Beispielen |
+| `wo-rag-greift.md` | wo RAG im Ablauf greift |
+| `claude-md-skills-rag-agents.md` | der Unterschied in Tabellen |
+| `musterloesung/` | sortierter Lindgrün-Ordner, Testfragen mit Soll, Skills wissen-pruefen und wissen-testen |
 
-Hinweis: Word-Dateien als Markdown in wissen/ abzulegen ist eine Empfehlung, keine Pflicht. Claude liest Markdown direkt und zuverlässig.
+Hinweis: Ist das Repository öffentlich, sehen Teilnehmende auch `dozent/`.
