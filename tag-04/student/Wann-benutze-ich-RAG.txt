@@ -1,0 +1,86 @@
+WANN BENUTZE ICH RAG?
+=====================
+
+Du brauchst RAG, wenn eine KI Fakten aus euren eigenen Dokumenten nennen soll.
+Ob es sich lohnt, hängt von drei Fragen ab.
+
+
+DIE DREI PRÜFFRAGEN
+-------------------
+
+  1. Steht die Antwort in euren Dokumenten?
+     Wenn ja, kommt RAG in Frage. Wenn nein, hilft RAG nicht.
+
+  2. Ändert sich das Wissen nur ab und zu?
+     Preise, Regeln und Handbücher sind gut geeignet.
+     Was sich stündlich ändert, eignet sich nicht.
+
+  3. Sind es zu viele Dokumente, um sie jedes Mal ganz mitzugeben?
+     Dann braucht man das Suchen und Finden, also RAG.
+
+
+WANN RAG PASST (BEISPIEL LINDGRÜN)
+----------------------------------
+
+  „Was kostet die Wartung einer Wärmepumpe?“
+     Fakt aus der Preisliste
+
+  „Was ist bei W-OEL enthalten?“
+     Fakt aus zwei Dokumenten
+
+  „Bis wann kann ich einen Termin verschieben?“
+     Regel aus den Servicebedingungen
+
+  „Wann ist es ein Notfall?“
+     Regel aus den Notdienst-Regeln
+
+
+WANN RAG NICHT PASST
+--------------------
+
+  „Hat der Monteur Dienstag frei?“
+     Besser: Live-Daten aus dem Kalender, also eine Anbindung an das System (MCP, Woche 2)
+
+  „Hat Herr Yilmaz schon bezahlt?“
+     Besser: Live-Daten aus der Buchhaltung
+
+  „Dürfen wir das kostenlos machen?“
+     Besser: Entscheidung eines Menschen
+
+  „Schreib die Mail freundlicher.“
+     Kein Nachschlagen nötig
+
+  „Was ist eine Wärmepumpe?“
+     Allgemeinwissen, das die KI schon hat
+
+
+WIE VIEL RAG DU BRAUCHST, HÄNGT VON DER MENGE AB
+-----------------------------------------------
+
+  Eine Datei, eine Frage
+     Weg:      Datei an den Chat hängen
+     Beispiel: die Preisliste einmal schnell fragen
+
+  Eine Handvoll Dateien
+     Weg:      Ordner in Claude Code, Claude sucht selbst
+     Beispiel: Lindgrün mit 5 Dateien
+
+  Hunderte oder Tausende Seiten
+     Weg:      richtiges RAG-System mit Suche nach Bedeutung
+     Beispiel: großer Konzern mit allen Handbüchern
+
+
+FAUSTREGEL
+----------
+
+  Fakt aus Dokumenten?                  RAG
+  Live-Daten aus einem Programm?        Systemanbindung
+  Entscheidung?                         Mensch
+  Allgemeinwissen oder Umformulieren?   kein RAG nötig
+
+
+MERKSATZ
+--------
+
+RAG benutzt du immer dann, wenn die KI eure Unterlagen kennen muss,
+um richtig zu antworten.
