@@ -1,0 +1,89 @@
+RAG OHNE FRAMEWORK
+Stand: 10.12.2026
+
+Prinzip: Dokumente als Vektoren in einer Datenbank ablegen. Vor jeder Anfrage an das LLM die passendsten Abschnitte heraussuchen und in den Prompt einfügen. Das Modell selbst wird nicht verändert.
+
+
+1. INDEXIEREN (einmalig bzw. bei neuen Dokumenten)
+--------------------------------------------------
+
+- Dokumente laden (PDF, Markdown, Web, DB ...)
+- In Chunks schneiden, z. B. 500-1000 Tokens mit etwas Überlappung
+- Jeden Chunk in einen Embedding-Vektor umwandeln (z. B. OpenAI text-embedding-3-small, Voyage oder lokal nomic-embed-text über Ollama)
+- Vektor + Text + Metadaten in einem Vector Store speichern (pgvector, Qdrant, Chroma, LanceDB, Supabase ...)
+
+
+2. ABFRAGEN (bei jeder Frage)
+-----------------------------
+
+- Die Nutzerfrage ebenfalls embedden
+- Die Top-k ähnlichsten Chunks holen (Cosine Similarity)
+- Prompt bauen: "Beantworte anhand dieses Kontexts: ..."
+- Das LLM antwortet, am besten mit Quellenangabe
+
+
+3. MINIMALBEISPIEL (TypeScript)
+-------------------------------
+
+npm i @anthropic-ai/sdk openai
+
+import Anthropic from "@anthropic-ai/sdk";
+import OpenAI from "openai";
+
+const openai = new OpenAI();        // nur für Embeddings
+const claude = new Anthropic();
+
+type Chunk = { text: string; source: string; vec: number[] };
+const store: Chunk[] = [];          // später: pgvector / Qdrant
+
+async function embed(text: string) {
+  const r = await openai.embeddings.create({ model: "text-embedding-3-small", input: text });
+  return r.data[0].embedding;
+}
+
+function chunk(text: string, size = 800, overlap = 100) {
+  const out: string[] = [];
+  for (let i = 0; i < text.length; i += size - overlap) out.push(text.slice(i, i + size));
+  return out;
+}
+
+export async function index(doc: string, source: string) {
+  for (const c of chunk(doc)) store.push({ text: c, source, vec: await embed(c) });
+}
+
+const cos = (a: number[], b: number[]) =>
+  a.reduce((s, x, i) => s + x * b[i], 0) /
+  (Math.hypot(...a) * Math.hypot(...b));
+
+export async function ask(question: string, k = 4) {
+  const q = await embed(question);
+  const top = store
+    .map(c => ({ ...c, score: cos(q, c.vec) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, k);
+
+  const context = top.map((c, i) => `[${i + 1}] (${c.source})\n${c.text}`).join("\n\n");
+
+  const res = await claude.messages.create({
+    model: "claude-sonnet-5-5",
+    max_tokens: 1024,
+    system: "Antworte nur auf Basis des Kontexts. Nenne die Quellen als [n]. Wenn der Kontext nicht reicht, sag das.",
+    messages: [{ role: "user", content: `Kontext:\n${context}\n\nFrage: ${question}` }],
+  });
+  return res.content[0].type === "text" ? res.content[0].text : "";
+}
+
+
+4. QUALITÄT VERBESSERN
+----------------------
+
+- Chunks an sinnvollen Grenzen schneiden (Überschriften, Absätze) statt mitten im Satz
+- Hybrid-Suche: Vektor- plus Keyword-Suche (BM25) kombinieren
+- Top-20 mit einem Reranker auf die besten 4 eindampfen
+- Metadaten-Filter (Kurs, Datum, Dokumenttyp)
+- Mit 20-30 echten Testfragen prüfen, ob die richtigen Chunks gefunden werden
+
+
+HINWEIS
+-------
+Der In-Memory-Store ist nur für Tests gedacht. Für den Einsatz durch eine Vektordatenbank ersetzen (siehe "RAG-Anbieter im Ueberblick.txt").
