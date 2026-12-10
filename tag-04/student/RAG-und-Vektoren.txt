@@ -1,0 +1,103 @@
+RAG UND VEKTOREN EINFACH ERKLÄRT
+================================
+
+
+ERST KURZ ZU RAG
+----------------
+
+Die KI schlägt erst in euren Dokumenten nach und antwortet dann mit Quelle.
+Die Frage ist nur: Wie findet sie die richtige Stelle?
+Dafür braucht es Vektoren.
+
+
+WAS IST EIN VEKTOR?
+-------------------
+
+Ein Vektor ist einfach eine Liste von Zahlen, die beschreibt,
+was ein Text bedeutet.
+
+Bild dazu: die Postleitzahl für Bedeutung.
+Eine Postleitzahl sagt, wo ein Ort liegt. Orte mit ähnlicher Postleitzahl
+liegen nah beieinander. Ein Vektor sagt genauso, wo ein Text „in der
+Bedeutung“ liegt. Texte mit ähnlicher Bedeutung bekommen ähnliche Zahlen.
+
+
+EIN EINFACHES BEISPIEL MIT NUR ZWEI ZAHLEN
+------------------------------------------
+
+Wir beschreiben Wörter mit zwei Eigenschaften:
+Wie viel hat es mit Geld zu tun? Wie viel mit Technik?
+
+  Wort        Geld   Technik
+  Rechnung    0,9    0,1
+  Mahnung     0,9    0,1
+  Zahlung     0,8    0,1
+  Heizung     0,1    0,9
+  Monteur     0,2    0,8
+  Wartung     0,3    0,8
+
+Trägt man das in ein Koordinatensystem ein, liegen Rechnung, Mahnung und
+Zahlung in einer Ecke und Heizung, Monteur und Wartung in einer anderen.
+Ähnliches liegt nah beieinander.
+
+In echt hat so ein Vektor nicht 2, sondern Hunderte oder Tausende Zahlen.
+Das Prinzip bleibt gleich.
+
+
+WIE RAG DAMIT SUCHT
+-------------------
+
+  1. Vorher: Alle Dokumente werden in Abschnitte zerlegt. Jeder Abschnitt
+     bekommt seinen Vektor, also seine „Postleitzahl“. Das alles wird in
+     einer Vektordatenbank gespeichert, einer Art Adressbuch der Bedeutungen.
+
+  2. Frage kommt: „Meine Heizung bleibt kalt.“
+     Auch die Frage bekommt einen Vektor.
+
+  3. Suchen: Das System schaut, welche Abschnitte am nächsten
+     an der Frage liegen.
+
+  4. Treffer: „Ein Notfall ist ein vollständiger Ausfall von Heizung …“
+     aus den Notdienst-Regeln. Es kommt kein Wort gleich vor,
+     aber die Bedeutung liegt nah.
+
+  5. Antwort: Die KI liest nur diesen Abschnitt und antwortet mit Quelle.
+
+
+WARUM DAS BESSER IST ALS STICHWORTSUCHE
+---------------------------------------
+
+  Stichwortsuche
+    „Heizung bleibt kalt“ findet „Ausfall der Heizung“?   nein, andere Wörter
+    „W-OEL“ findet „W-OEL“?                               ja, genau gleich
+
+  Vektorsuche
+    „Heizung bleibt kalt“ findet „Ausfall der Heizung“?   ja, gleiche Bedeutung
+    „W-OEL“ findet „W-OEL“?                               manchmal nicht,
+                                                          Nummern haben keine Bedeutung
+
+Gute Systeme nutzen deshalb beide.
+
+
+DIE BEGRIFFE AUF EINEN BLICK
+----------------------------
+
+  Chunk                 ein Abschnitt, eine Karteikarte
+  Embedding / Vektor    Zahlen-„Postleitzahl“ für die Bedeutung
+  Vektordatenbank       Adressbuch aller Postleitzahlen mit Datei und Stelle
+  Semantische Suche     Suche nach der nächsten Bedeutung
+  RAG                   erst so suchen, dann mit Quelle antworten
+
+
+MERKSATZ
+--------
+
+Jeder Text bekommt eine Postleitzahl für seine Bedeutung. Die Frage auch.
+RAG sucht die Texte mit der nächsten Postleitzahl und antwortet daraus.
+
+
+HINWEIS
+-------
+
+Claude Code nutzt im Lindgrün-Ordner keine Vektordatenbank, es durchsucht
+die Dateien selbst. Vektoren lohnen sich erst bei sehr vielen Dokumenten.
