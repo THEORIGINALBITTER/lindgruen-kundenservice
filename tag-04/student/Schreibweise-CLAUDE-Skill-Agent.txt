@@ -1,0 +1,165 @@
+SCHREIBWEISE IN CLAUDE.md, SKILL UND AGENT
+==========================================
+
+
+1. ZEICHEN, DIE ÜBERALL GLEICH FUNKTIONIEREN
+--------------------------------------------
+
+  #  mit Leerzeichen     Überschrift
+  ## mit Leerzeichen     Unterabschnitt
+  -  mit Leerzeichen     unsortierte Liste (ohne Reihenfolge)
+  1. mit Leerzeichen     nummerierte Liste (Schritte nacheinander)
+  **Text**               fett
+  `Text`                 Backticks: Dateinamen, Ordner, Befehle
+  „Text“ oder "Text"     Anführungszeichen: wörtlicher Text
+
+  Beispiel:
+
+    # Lindgrün Haustechnik
+    ## Regeln
+    - Kunden siezen.
+    1. Fragen lesen.
+    **quellen-pruefer**
+    `wissen/preisliste-wartung-2026.md`
+    „Dazu steht nichts in unseren Unterlagen.“
+
+
+2. CLAUDE.md – DIE HAUSORDNUNG
+------------------------------
+
+Die CLAUDE.md hat kein Frontmatter. Sie beginnt mit einer Überschrift,
+darunter kommen Abschnitte mit ##. Die Regeln stehen meist als Striche,
+weil sie alle gleichzeitig gelten. Ordner stehen in Backticks.
+
+  Beispiel:
+
+    # Lindgrün Haustechnik – Firmenordner
+
+    Fachbetrieb für Heizung und Sanitär. Alle Daten sind erfunden.
+
+    ## Regeln
+    - Antworte nur aus `wissen/` und nenne die Datei.
+    - Steht etwas nicht drin, sag das offen.
+    - Kunden immer in der Sie-Form ansprechen.
+
+    ## Ordner
+    - `wissen/` – gültige Fakten
+    - `archiv/` – alte Fassungen
+
+
+3. SKILL – DIE ARBEITSANLEITUNG
+-------------------------------
+Ablage: .claude/skills/kundenfrage-beantworten/SKILL.md
+
+Ein Skill beginnt immer mit Frontmatter zwischen zwei Zeilen ---,
+mit name und description. Die Auslöse-Sätze in der description stehen
+in Anführungszeichen. Darunter folgen eine Überschrift und die Schritte
+als nummerierte Liste, weil ein Skill ein Ablauf ist.
+
+  Beispiel:
+
+    ---
+    name: kundenfrage-beantworten
+    description: Beantwortet Kundenfragen zu Preisen und Wartung aus wissen/ mit Quelle. Nutzen bei "was kostet", "Kundenfrage".
+    ---
+    # Kundenfrage beantworten
+
+    1. Suche die Antwort nur in `wissen/`.
+    2. Steht nichts drin, antworte: „Dazu steht nichts in unseren Unterlagen.“
+    3. Gib die Antwort an den Subagent **quellen-pruefer**.
+    4. Speichere den Entwurf in `ausgaben/`.
+
+
+4. AGENT – DER HELFER
+---------------------
+Ablage: .claude/agents/quellen-pruefer.md
+
+Ein Agent hat ebenfalls Frontmatter, zusätzlich mit tools, also welche
+Werkzeuge er benutzen darf. Darunter steht seine Rolle in einem Satz,
+dann die Schritte, und am Ende genau, was er zurückgeben soll.
+
+  Beispiel:
+
+    ---
+    name: quellen-pruefer
+    description: Prüft, ob eine Antwort wirklich in der genannten Quelle steht. Einsetzen nach jeder Antwort mit Preisen.
+    tools: Read, Glob, Grep
+    ---
+    Du bist der Quellen-Prüfer. Du liest nur, du änderst nichts.
+
+    1. Öffne die genannte Datei in `wissen/`.
+    2. Suche die Stelle, die die Antwort belegt.
+    3. Gib zurück: `Urteil | Fundstelle | Begründung`
+
+
+5. DER UNTERSCHIED AUF EINEN BLICK
+----------------------------------
+
+  CLAUDE.md
+    Frontmatter:   keins
+    Listen:        meist Striche (Regeln)
+    Besonderheit:  gilt immer
+
+  Skill
+    Frontmatter:   name, description
+    Listen:        meist Nummern (Ablauf)
+    Besonderheit:  Auslöse-Sätze in Anführungszeichen
+
+  Agent
+    Frontmatter:   name, description, tools
+    Listen:        meist Nummern
+    Besonderheit:  beginnt mit „Du bist …“
+
+
+==========================================================================
+
+
+ANMERKUNG: WANN SCHREIBE ICH SELBST UND WANN LASSE ICH ES SCHREIBEN?
+--------------------------------------------------------------------
+
+Beides geht. In der Praxis lässt man sie sich meist schreiben und
+prüft sie dann selbst.
+
+
+Wer schreibt was am besten?
+
+  CLAUDE.md
+    Am einfachsten:        /init legt einen ersten Entwurf an
+    Was du selbst machst:  Regeln deiner Firma ergänzen, Überflüssiges streichen
+
+  Skill
+    Am einfachsten:        Claude beschreiben, was der Skill tun soll
+    Was du selbst machst:  description prüfen: Stehen die richtigen Auslöse-Sätze drin?
+
+  Agent
+    Am einfachsten:        /agents führt dich Schritt für Schritt durch
+    Was du selbst machst:  tools prüfen: Darf er nur, was er wirklich braucht?
+
+
+Beispiel-Prompt für einen Skill:
+
+    Leg einen Skill kundenfrage-beantworten an. Er soll Kundenfragen nur aus wissen/
+    beantworten, die Quelle nennen und den Entwurf in ausgaben/ speichern.
+    Zeig mir erst den Plan.
+
+
+Warum man sie trotzdem verstehen muss:
+
+Claude schreibt die Dateien schnell und meistens gut.
+Aber nur wer sie lesen kann, merkt Fehler. Zum Beispiel:
+
+  - Die description ist zu allgemein, und der Skill startet bei jeder Mail.
+  - Der Prüfer-Agent darf schreiben, obwohl er nur lesen soll.
+  - In der CLAUDE.md fehlt „Erfinde nichts“.
+
+
+Zum Erlernen und Verstehen würde ich so vorgehen:
+
+  1. Einmal selbst schreiben. Schreibe deinen ersten Skill von Hand,
+     so wie gestern. So verstehst du den Aufbau.
+  2. Danach schreiben lassen. Ab jetzt schreibt Claude die Dateien,
+     und du prüfst und verbesserst sie.
+
+
+MERKSATZ: Claude schreibt den Entwurf, du bist der Prüfer.
+Wie bei jeder anderen Arbeit mit KI.
