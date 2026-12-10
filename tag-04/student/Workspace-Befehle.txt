@@ -1,0 +1,101 @@
+WORKSPACE LINDGRÜN EINRICHTEN – ALLE BEFEHLE
+Tag 4, Praxis 1
+
+
+1. ORDNER ANLEGEN UND PAKET ENTPACKEN
+-------------------------------------
+
+macOS / Linux (Terminal):
+
+  mkdir lindgruen
+  cd lindgruen
+  cp ~/Downloads/Lindgruen-Wissenspaket.zip .
+  unzip Lindgruen-Wissenspaket.zip
+  rm Lindgruen-Wissenspaket.zip
+  ls
+
+Windows (PowerShell):
+
+  mkdir lindgruen
+  cd lindgruen
+  Copy-Item "$HOME\Downloads\Lindgruen-Wissenspaket.zip" .
+  Expand-Archive Lindgruen-Wissenspaket.zip -DestinationPath .
+  Remove-Item Lindgruen-Wissenspaket.zip
+  dir
+
+Hinweis: Liegen die Dateien danach in einem Unterordner, sie mit dem Explorer/Finder direkt nach lindgruen/ verschieben.
+
+
+2. CLAUDE CODE STARTEN
+----------------------
+
+Terminal (im Ordner lindgruen):
+
+  claude
+
+Desktop-App: Neue Session starten und als Ordner "lindgruen" wählen.
+
+
+3. AUFTRAG AN CLAUDE CODE (komplett einfügen)
+---------------------------------------------
+
+Lege in diesem Ordner an:
+CLAUDE.md, .claude/skills/, wissen/, projekte/, ausgaben/
+
+Sortiere die sieben Dateien aus dem Paket nach wissen/.
+Benenne sie nach Thema und Stand.
+Wandle jede Datei in Markdown (.md) um. Behalte Tabellen als Tabellen
+und setze oben „Stand“ und „Quelle: <Originaldatei>“.
+Nenne zwei Dateien, die nicht hineingehören, mit Grund.
+Frag mich, bevor du etwas löschst.
+
+
+4. PLAN PRÜFEN, DANN FREIGEBEN
+------------------------------
+
+- Wie will Claude umwandeln (python-docx, pandoc)? Installationen freigeben.
+- Erkennt es die zwei Problemfälle (veraltete Preisliste, Urlaubsplanung)?
+
+
+5. NÜTZLICHE BEFEHLE IN CLAUDE CODE
+-----------------------------------
+
+  /init        CLAUDE.md für den Ordner erzeugen lassen
+  /memory      CLAUDE.md öffnen und bearbeiten
+  /clear       Gespräch leeren (Ordner bleibt)
+  /help        alle Befehle anzeigen
+  Shift+Tab    Plan-Modus ein/aus (erst planen, dann ausführen)
+  Esc          laufende Aktion abbrechen
+
+
+6. ERGEBNIS PRÜFEN (Terminal)
+-----------------------------
+
+macOS / Linux:
+
+  ls wissen
+  cat wissen/preisliste-wartung-2026.md
+
+Windows:
+
+  dir wissen
+  type wissen\preisliste-wartung-2026.md
+
+Stichprobe: Steht der Wartungspreis aus der Word-Datei genauso in der .md?
+(Der Dateiname kann je nach Benennung durch Claude abweichen.)
+
+
+7. RAG-TEST: REGEL ERGÄNZEN UND FRAGEN STELLEN
+----------------------------------------------
+
+In CLAUDE.md ergänzen:
+
+  Antworte nur aus wissen/ und nenne die Datei.
+
+Testfragen an Claude:
+
+  Was kostet die Wartung?
+  Was kostet die Wartung und wie lange vorher muss ich kündigen?
+  Gibt es Ratenzahlung?
+  Was enthält der Tarif W-OEL?
+  Wann hat Kai Probe im Januar Urlaub?
