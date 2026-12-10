@@ -76,6 +76,8 @@ RAG heißt: **Die KI schlägt erst im Firmenordner nach und antwortet dann mit Q
 
    Sortiere die sieben Dateien aus dem Paket nach wissen/.
    Benenne sie nach Thema und Stand.
+   Wandle jede Datei in Markdown (.md) um. Behalte Tabellen als Tabellen
+   und setze oben „Stand“ und „Quelle: <Originaldatei>“.
    Nenne zwei Dateien, die nicht hineingehören, mit Grund.
    Frag mich, bevor du etwas löschst.
    ```
