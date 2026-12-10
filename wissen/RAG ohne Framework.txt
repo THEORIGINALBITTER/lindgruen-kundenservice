@@ -1,7 +1,10 @@
 RAG OHNE FRAMEWORK
 Stand: 10.12.2026
 
-Prinzip: Dokumente als Vektoren in einer Datenbank ablegen. Vor jeder Anfrage an das LLM die passendsten Abschnitte heraussuchen und in den Prompt einfügen. Das Modell selbst wird nicht verändert.
+Prinzip: Dokumente als Vektoren in einer Datenbank ablegen. 
+Vor jeder Anfrage an das LLM die passendsten Abschnitte heraussuchen und in den Prompt einfügen. 
+
+Das Modell selbst wird nicht verändert.
 
 
 1. INDEXIEREN (einmalig bzw. bei neuen Dokumenten)
