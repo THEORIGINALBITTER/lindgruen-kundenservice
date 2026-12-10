@@ -1,0 +1,72 @@
+RAG-ANBIETER IM ÜBERBLICK
+Stand: 10.12.2026
+
+RAG-Lösungen bestehen aus vier Bausteinen. Die Anbieter lassen sich weitgehend frei kombinieren.
+
+
+1. EMBEDDING-MODELLE (Text -> Vektor)
+--------------------------------------
+
+- OpenAI: text-embedding-3-small / -large. Standard, günstig.
+- Voyage AI: voyage-3 u. a. Von Anthropic empfohlen, stark bei Retrieval.
+- Cohere: embed-multilingual. Gut für Deutsch, hat auch Reranker.
+- Mistral: mistral-embed. EU-Anbieter (Frankreich).
+- Jina AI: jina-embeddings. Sitz in Berlin, mehrsprachig.
+- Lokal (Ollama, Hugging Face): nomic-embed-text, bge-m3, multilingual-e5. Kostenlos, Daten bleiben lokal.
+
+Hinweis: Anthropic bietet selbst keine Embeddings an. Claude wird daher mit einem dieser Anbieter kombiniert.
+
+
+2. VEKTORDATENBANKEN
+--------------------
+
+Self-hosted / Open Source:
+- pgvector: Postgres-Erweiterung. Pragmatisch, wenn Postgres ohnehin im Einsatz ist.
+- Qdrant: schnell, in Rust geschrieben, auch als Cloud verfügbar (EU-Regionen).
+- Weaviate: mit eingebauter Hybrid-Suche.
+- Milvus: für sehr große Datenmengen.
+- Chroma: sehr einfach, gut für Prototypen und Unterricht.
+- LanceDB / sqlite-vec: eingebettet ohne Server, ideal für Desktop-Apps.
+
+Managed / Cloud:
+- Pinecone: reiner Vector-DB-Service, kaum Betriebsaufwand.
+- Supabase: Postgres + pgvector, gut mit n8n kombinierbar.
+- MongoDB Atlas Vector Search, Elasticsearch / OpenSearch, Redis.
+
+
+3. FERTIGE RAG-PLATTFORMEN ("alles in einem")
+---------------------------------------------
+
+- AWS Bedrock Knowledge Bases: inklusive Claude, Region Frankfurt möglich.
+- Azure AI Search (mit Azure OpenAI).
+- Google Vertex AI Search / RAG Engine.
+- OpenAI Assistants / File Search.
+- Open Source mit Oberfläche: Dify, Flowise, AnythingLLM, Open WebUI. Laufen lokal oder auf eigenem Server und eignen sich gut für Workshops.
+
+
+4. FRAMEWORKS UND ORCHESTRIERUNG
+--------------------------------
+
+- Code: LangChain, LlamaIndex, Haystack (von deepset aus Berlin).
+- No-Code: n8n (aus Berlin, self-hostbar), Make, Flowise, Langflow.
+
+
+EMPFEHLUNG JE NACH EINSATZFALL
+------------------------------
+
+- Unterricht / Prototyp:
+  n8n + Supabase oder Chroma, schnell sichtbar.
+
+- Eigene App, DSGVO-sensibel:
+  Qdrant oder pgvector self-hosted + Mistral-, Jina- oder lokale Embeddings.
+
+- Desktop-App ohne Server:
+  LanceDB oder sqlite-vec + Ollama-Embeddings.
+
+- Firmenkunden mit Cloud-Vorgabe:
+  AWS Bedrock (Frankfurt) oder Azure AI Search.
+
+
+HINWEIS
+-------
+Die Übersicht wurde nicht live recherchiert. Preise, Modellnamen und EU-Hosting-Optionen ändern sich häufig und sollten vor einer Kundenempfehlung geprüft werden.
