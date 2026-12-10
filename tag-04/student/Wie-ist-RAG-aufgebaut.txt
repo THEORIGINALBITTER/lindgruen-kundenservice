@@ -1,0 +1,107 @@
+WIE IST EIN RAG-SYSTEM AUFGEBAUT?
+=================================
+
+Ein RAG-System besteht aus zwei Teilen: einem, der vorher einmal läuft,
+und einem, der bei jeder Frage läuft.
+
+
+TEIL 1: VORBEREITEN (EINMAL UND BEI JEDER ÄNDERUNG)
+---------------------------------------------------
+
+Wie eine Bibliothek, bevor sie öffnet: Bücher einsortieren und einen
+Katalog anlegen.
+
+  Dokumente  ->  Zerlegen  ->  In Zahlen umwandeln  ->  Speichern
+
+  1. Laden
+     Was passiert:  Alle Dokumente werden eingelesen.
+     Lindgrün:      5 Dateien aus wissen/
+
+  2. Zerlegen (Chunking)
+     Was passiert:  Jedes Dokument wird in kleine Abschnitte geteilt.
+     Lindgrün:      Preisliste -> Abschnitt „W-WP 199 €“,
+                    Abschnitt „Notdienst 95 €“ ...
+
+  3. Umwandeln (Embedding)
+     Was passiert:  Jeder Abschnitt bekommt seinen Vektor,
+                    die „Postleitzahl“ für seine Bedeutung.
+     Lindgrün:      „W-WP 199 €“ -> 0,12 · 0,87 · 0,33 ...
+
+  4. Speichern (Vektordatenbank)
+     Was passiert:  Vektor, Text und Herkunft (Datei, Stelle) werden abgelegt.
+     Lindgrün:      Vektor + „Preisliste 2026, Wartungsverträge“
+
+
+TEIL 2: ANTWORTEN (BEI JEDER FRAGE)
+-----------------------------------
+
+Wie die Bibliothekarin, die zu deiner Frage die passende Seite heraussucht.
+
+  Frage  ->  In Zahlen umwandeln  ->  Ähnliche Abschnitte suchen
+         ->  KI antwortet mit Quelle
+
+  5. Frage umwandeln
+     Was passiert:  Die Frage bekommt auch einen Vektor.
+     Lindgrün:      „Was kostet die Wärmepumpen-Wartung?“
+
+  6. Suchen (Retrieval)
+     Was passiert:  Die 3 bis 5 Abschnitte mit dem nächsten Vektor
+                    werden gefunden.
+     Lindgrün:      „W-WP Wärmepumpe 199 €“
+
+  7. Ergänzen (Augmentation)
+     Was passiert:  Frage und gefundene Abschnitte gehen zusammen an die KI.
+     Lindgrün:      „Beantworte nur hieraus: ...“
+
+  8. Antworten (Generation)
+     Was passiert:  Die KI schreibt die Antwort und nennt die Quelle.
+     Lindgrün:      „199 € im Jahr (Preisliste Wartung 2026)“
+
+
+DAHER KOMMT AUCH DER NAME
+-------------------------
+
+  R  Retrieval    = Suchen     (Schritt 6)
+  A  Augmented    = Ergänzen   (Schritt 7)
+  G  Generation   = Antworten  (Schritt 8)
+
+
+DAS GANZE SYSTEM IN EINEM BILD
+------------------------------
+
+  VORHER (einmal)
+    Dokumente -> zerlegen -> Vektoren -> Vektordatenbank
+                                               |
+  BEI JEDER FRAGE                              v
+    Frage -> Vektor -> ähnlichste Abschnitte suchen
+                               |
+                               v
+                Frage + Abschnitte -> KI -> Antwort mit Quelle
+
+
+WO ES SCHIEFGEHEN KANN
+----------------------
+
+  Laden
+    Fehler:    alte Datei liegt noch drin
+    Lindgrün:  Preisliste 2025 -> 139 € statt 149 €
+
+  Zerlegen
+    Fehler:    Abschnitt zu klein, Zusammenhang fehlt
+    Lindgrün:  „199 €“ ohne „Wärmepumpe“
+
+  Suchen
+    Fehler:    ähnlicher, aber falscher Abschnitt
+    Lindgrün:  Gastherme statt Wärmepumpe
+
+  Antworten
+    Fehler:    KI ergänzt trotzdem etwas Eigenes
+    Lindgrün:  erfindet eine Ratenzahlung
+
+
+MERKSATZ
+--------
+
+Ein RAG-System hat zwei Teile. Vorher wird alles zerlegt, in Zahlen
+umgewandelt und gespeichert. Bei jeder Frage wird gesucht, ergänzt
+und dann geantwortet.
