@@ -1,0 +1,13 @@
+nr;kunde;anlage;tarif;faellig
+1;Familie Berg;Wärmepumpe;W-WP;2026-12-15
+2;Herr Yilmaz;Gas-Brennwertgerät;W-GAS;2027-02-10
+3;Frau Sommerfeld;Gastherme;W-GAS;2026-12-20
+4;Familie Okonkwo;Öl-Brennwertkessel;W-OEL;2026-12-03
+5;Herr Brandt;Wärmepumpe;W-WP;2027-03-01
+6;Familie Kaya;Gastherme;W-GAS;2026-12-30
+7;Frau Albers;Öl-Brennwertkessel;W-OEL;2027-01-15
+8;Herr Nowak;Wärmepumpe;W-WP;2026-12-11
+9;Familie Schulte;Gas-Brennwertgerät;W-GAS;2026-12-28
+10;Frau Petersen;Wärmepumpe;W-WP;2027-04-20
+11;Herr Lange;Gastherme;W-GAS;
+12;Familie Vogt;Öl-Brennwertkessel;W-OEL;2026-12-22

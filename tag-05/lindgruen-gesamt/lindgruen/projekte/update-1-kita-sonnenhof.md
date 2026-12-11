@@ -1,0 +1,1 @@
+Projekt Kita Sonnenhof: Rohbau zu 80 % fertig. Lieferung Fenster verzögert sich um eine Woche, Lieferant hat Engpass. Wenn die Fenster bis 18.12. nicht kommen, verschiebt sich der Innenausbau ins neue Jahr. Bedarf: Entscheidung, ob wir einen zweiten Lieferanten anfragen. Gruß, T. Albers
