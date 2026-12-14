@@ -9,23 +9,43 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,-apple-system,"Segoe UI",Roboto,sans-serif}
-#titel>div,#uebersicht,main,#tabelle,#ablauf,#ohne,#warum{max-width:1240px;margin:auto;padding:24px max(16px,3vw)}
+#titel>div,#uebersicht,main,#tabelle,#ablauf,#ohne,#warum,#gelernt,#ordner{max-width:1240px;margin:auto;padding:24px max(16px,3vw)}
 html{scroll-padding-top:110px}
 #titel{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--linie)}
 #titel>div{padding-block:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
-#titel .filter{margin:0}
-#ablauf>h2,#ohne>h2,#warum>h2{margin-bottom:6px}
-#ohne>h2:not(:first-child),#warum>h2:not(:first-child){margin-top:40px}
+#titel .filter{margin:0;gap:6px}#titel nav button{padding:8px 10px;font-size:15px}
+#ablauf>h2,#ohne>h2,#warum>h2,#gelernt>h2,#ordner>h2{margin-bottom:6px}
+#ohne>h2:not(:first-child),#warum>h2:not(:first-child),#gelernt>h2:not(:first-child),#ordner>h2:not(:first-child){margin-top:40px}
 .weg{margin:28px 0 -12px;font-size:18px}
 .paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .paar section{background:var(--flaeche);border-radius:12px;padding:16px 20px}
 .paar h3{margin:0 0 10px;font-size:18px}
 #o-json{font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}
-#ohne table,#warum table{min-width:640px}
-#ohne .rahmen,#warum .rahmen{margin:12px 0}
+#ohne table,#warum table,#ordner table{min-width:640px}
+#ohne .rahmen,#warum .rahmen,#ordner .rahmen{margin:12px 0}
 :is(#ohne,#warum) :is(th,td){width:36%}:is(#ohne,#warum) :is(th,td):first-child{width:28%}
 .vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 .vier .frage{font-weight:600}
+.nabe{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,5fr);gap:40px 36px;align-items:center;margin-top:20px}
+.stapel{position:relative;display:grid;gap:10px}
+.ziele{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kasten.mitte{background:var(--ink);color:var(--bg);border-color:var(--ink);text-align:center;padding:28px 18px}
+.kasten.mitte h3{font-size:30px}
+.kasten.mitte::after{color:var(--ink)}
+.ordnerpaar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:start;margin-top:12px}
+#baum,#o-detail{background:var(--flaeche);border-radius:12px;padding:16px 20px}
+#baum button{display:flex;align-items:center;gap:10px;width:100%;min-height:32px;padding:2px 8px;border-color:transparent;border-radius:6px;background:none;text-align:left;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#baum button:hover{border-color:var(--linie)}
+#baum button[aria-current=true]{background:var(--ink);color:var(--bg)}
+#baum button.blass{opacity:.35}
+#baum .ordner{font-weight:700}
+.marke{font:600 13px/1.5 Geist,-apple-system,"Segoe UI",Roboto,sans-serif;border:1px solid currentColor;border-radius:5px;padding:0 6px;margin-left:auto;flex:none}
+.marke.t-json{color:var(--akzent)}
+#baum [aria-current=true] .marke{color:inherit}
+#o-detail{position:sticky;top:110px}
+#o-detail h3{margin:0;font:600 18px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+#o-inhalt{max-height:45vh;overflow:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:14px 0 0}
+#ordner code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .merksatz{font-size:22px;line-height:1.35;font-weight:600;margin:20px 0 0;max-width:34em}
 details{background:var(--flaeche);border:1px solid var(--linie);border-radius:10px;margin-top:8px;padding:0 16px}
 summary{cursor:pointer;padding:12px 0;min-height:44px}
@@ -37,7 +57,7 @@ details p{padding-bottom:14px}
 .kasten code{color:var(--leise);font-size:13px;overflow-wrap:anywhere}
 .kasten p{margin-top:6px}
 .kasten .bsp{border-top:1px solid var(--linie);margin-top:10px;padding-top:8px}
-.kasten::after{position:absolute;font-size:26px;line-height:1;font-weight:600}
+.kasten::after,.stapel::after{position:absolute;font-size:26px;line-height:1;font-weight:600}
 .weiter::after{content:"→";right:-32px;top:50%;translate:0 -50%}
 .runter::after{content:"↓";bottom:-34px;left:50%;translate:-50% 0}
 .kasten h3 button{all:unset;cursor:pointer}
@@ -67,7 +87,7 @@ dialog .filter{margin:14px 0 0}
 .z1{grid-row:1}.z2{grid-row:2}.z3{grid-row:3}
 .nurhoch{grid-column:1/3;grid-row:3;align-self:center}
 #uebersicht{padding-block:0}
-h1{font-size:34px;line-height:1.1;margin:0 0 4px;font-weight:600}
+h1{font-size:30px;line-height:1.1;margin:0 0 4px;font-weight:600}
 h2{font-size:22px;line-height:1.2;margin:0}
 h3{font-size:16px;margin:24px 0 8px}
 p{margin:0}
@@ -108,10 +128,10 @@ th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:
 th{color:var(--leise);font-weight:500}
 tr:last-child td{border-bottom:0}
 @media(max-width:900px){.diagramme{grid-template-columns:minmax(0,1fr)}.zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1000px){.vier{grid-template-columns:repeat(2,minmax(0,1fr))}.schaubild{grid-template-columns:minmax(0,1fr);max-width:560px}.schaubild>*{grid-column:1;grid-row:auto}
+@media(max-width:1000px){.nabe{grid-template-columns:minmax(0,1fr);max-width:560px}.vier{grid-template-columns:repeat(2,minmax(0,1fr))}.schaubild{grid-template-columns:minmax(0,1fr);max-width:560px}.schaubild>*{grid-column:1;grid-row:auto}
 .weiter::after{content:"↓";right:auto;left:50%;top:auto;bottom:-34px;translate:-50% 0}.plus::after{content:"+"}.abzweig::before{content:none}}
-@media(max-width:700px){#titel nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}#titel nav button{padding:8px}.paar{grid-template-columns:minmax(0,1fr)}#folienliste{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:200px}h1{font-size:24px}main{grid-template-columns:minmax(0,1fr)}#nullknopf{margin-left:0}}
-@media(max-width:460px){.vier{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}}
+@media(max-width:700px){.ordnerpaar{grid-template-columns:minmax(0,1fr)}#o-detail{position:static}#titel nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding:4px}#titel nav button{flex:none}.paar{grid-template-columns:minmax(0,1fr)}#folienliste{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:150px}h1{font-size:24px}main{grid-template-columns:minmax(0,1fr)}#nullknopf{margin-left:0}}
+@media(max-width:460px){.ziele,.vier{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -126,6 +146,8 @@ tr:last-child td{border-bottom:0}
       <button id="zu-ablauf" aria-pressed="false">So funktioniert es</button>
       <button id="zu-ohne" aria-pressed="false">Ohne JSON</button>
       <button id="zu-warum" aria-pressed="false">Warum kein Skill?</button>
+      <button id="zu-gelernt" aria-pressed="false">Heute gelernt</button>
+      <button id="zu-ordner" aria-pressed="false">Ordnersystem</button>
     </nav>
   </div>
 </header>
@@ -221,6 +243,72 @@ tr:last-child td{border-bottom:0}
 
   <p style="margin-top:24px">Passende Folie: <a id="w-link" target="_blank" rel="noopener"></a> (Tag 5: derselbe Gedanke mit Skill, Agenten und Mensch)</p>
 </section>
+<section id="gelernt" hidden>
+  <h2>Das haben wir heute gelernt</h2>
+  <p>In fünf Schritten von der Kundenmail zu Daten, mit denen ein Programm arbeiten kann.</p>
+  <div class="schaubild">
+    <div class="kasten weiter s1 z1"><h3>1. Mail verstehen</h3><p>Freier Text ist für Menschen gemacht. Jede Mail sieht anders aus.</p><p class="bsp"><b>Programme brauchen eine feste Ordnung.</b></p></div>
+    <div class="kasten weiter s2 z1"><h3>2. Feldliste festlegen</h3><p>Wir bestimmen vorher, welche Angaben wir brauchen.</p><p class="bsp"><b>Erst der Bauplan, dann die KI.</b></p></div>
+    <div class="kasten weiter s3 z1"><h3>3. JSON erzeugen</h3><p>Die KI füllt die Felder aus, immer gleich aufgebaut.</p><p class="bsp"><b>Was fehlt, ist null. Nichts erfinden.</b></p></div>
+    <div class="kasten weiter s4 z1"><h3>4. Ergebnis prüfen</h3><p>Wir vergleichen das JSON mit der Mail.</p><p class="bsp"><b>Die KI schreibt, der Mensch prüft.</b></p></div>
+    <div class="kasten s5 z1"><h3>5. Daten nutzen</h3><p>Daraus werden Zahlen, Filter und Antworten.</p><p class="bsp"><b>Einmal auslesen, vielfach nutzen.</b></p></div>
+  </div>
+
+  <h2>Warum JSON auch in Zukunft sinnvoll ist</h2>
+  <p>JSON ist die gemeinsame Sprache zwischen KI und Programmen. Durchgezogene Kästen haben wir heute gebaut, gestrichelte sind Möglichkeiten für später.</p>
+  <div class="nabe">
+    <div class="stapel weiter">
+      <div class="kasten"><h3>Kundenmail</h3><p>Das haben wir heute ausgelesen.</p></div>
+      <div class="kasten regel"><h3>Webformular</h3><p>Könnte dieselben Felder füllen.</p></div>
+      <div class="kasten regel"><h3>Telefonnotiz</h3><p>Dieselbe Feldliste, andere Quelle.</p></div>
+    </div>
+    <div class="kasten mitte weiter"><h3>JSON</h3><p>Immer dieselben Felder, egal woher die Daten kommen und wohin sie gehen.</p></div>
+    <div class="stapel ziele">
+      <div class="kasten"><h3>Dashboard</h3><p>Zählt, filtert und zeigt Lücken.</p></div>
+      <div class="kasten"><h3>Antwort-Vorlagen</h3><p>Füllen sich aus den Feldern selbst aus.</p></div>
+      <div class="kasten regel"><h3>Automatisierung</h3><p>n8n oder Make: Bei „hoch“ sofort den Notdienst informieren.</p></div>
+      <div class="kasten regel"><h3>Service-System</h3><p>Legt aus jeder Mail ein Ticket an.</p></div>
+      <div class="kasten regel"><h3>Excel</h3><p>Sammelt alle Fälle für die Wochenübersicht.</p></div>
+      <div class="kasten regel"><h3>KI-Agenten</h3><p>Geben sich Ergebnisse als JSON weiter.</p></div>
+    </div>
+  </div>
+
+  <h2>Vier gute Gründe</h2>
+  <div class="vier">
+    <div class="kasten"><h3>Wiederverwenden</h3><p>Einmal ausgelesen, können viele Programme dieselben Daten nutzen.</p></div>
+    <div class="kasten"><h3>Austauschen</h3><p>Wechselt die KI oder das Programm, bleibt das Format gleich.</p></div>
+    <div class="kasten"><h3>Prüfen</h3><p>Ein Skript erkennt sofort falsche Felder oder unerlaubte Werte.</p></div>
+    <div class="kasten"><h3>Lücken sehen</h3><p>Fehlende Angaben stehen als null da und gehen nicht unter.</p></div>
+  </div>
+  <p style="margin-top:20px"><b class="hoch">Was JSON nicht kann:</b> Es macht den Inhalt nicht automatisch richtig. Auch ein sauber aufgebautes JSON kann eine falsche Telefonnummer enthalten. Deshalb bleibt das Prüfen deine Aufgabe.</p>
+  <p class="merksatz">Wer heute eine gute Feldliste schreibt, kann morgen jedes Programm daran anschließen, das JSON versteht.</p>
+  <p style="margin-top:20px">Passende Folie: <a id="g-link" target="_blank" rel="noopener"></a> (Folie 4, JSON im Alltag)</p>
+</section>
+<section id="ordner" hidden>
+  <h2>Wo liegt was? Das Ordnersystem</h2>
+  <p>Das sind die echten Dateien dieses Projekts. Wähle oben, was du suchst, oder klicke links auf eine Datei.</p>
+  <div class="filter" id="o-typen"></div>
+  <div class="ordnerpaar">
+    <div id="baum"></div>
+    <div id="o-detail" aria-live="polite">
+      <h3 id="o-name"></h3>
+      <p id="o-info" style="margin-top:8px"></p>
+      <p class="leise" id="o-wer" style="margin-top:8px"></p>
+      <pre id="o-inhalt" tabindex="0"></pre>
+    </div>
+  </div>
+
+  <h2>Zum Merken</h2>
+  <div class="rahmen" tabindex="0" role="region" aria-label="Orte von Skill, Agent und JSON">
+    <table><thead><tr><th>Was</th><th>Wo es liegt</th><th>Wer den Ort festlegt</th></tr></thead><tbody>
+      <tr><td><b>Skill</b><br>ein Ordner pro Skill</td><td><code>.claude/skills/notfall-mail/SKILL.md</code></td><td>Claude Code. Nur dort werden Skills im Projekt gefunden.</td></tr>
+      <tr><td><b>Agent</b><br>eine Datei pro Agent</td><td><code>.claude/agents/notfall-mail.md</code></td><td>Claude Code. Nur dort werden Agenten im Projekt gefunden.</td></tr>
+      <tr><td><b>JSON</b><br>eine Datei pro Mail</td><td><code>ausgaben/mail-1.json</code></td><td>Wir selbst. Der Ordner steht als Regel in der CLAUDE.md.</td></tr>
+    </tbody></table>
+  </div>
+  <p><b>Skill und Agent sind Anweisungen, JSON ist ein Ergebnis.</b> Anweisungen schreibst du, bevor Claude arbeitet. Das JSON entsteht, wenn Claude gearbeitet hat.</p>
+  <p style="margin-top:12px"><b>Du siehst den Ordner .claude nicht?</b> Auf dem Mac sind Ordner mit einem Punkt am Anfang versteckt. Drücke im Finder Cmd + Shift + Punkt, dann erscheinen sie. Unter Windows sind sie normalerweise sichtbar.</p>
+</section>
 <dialog id="fenster" aria-labelledby="f-titel">
   <div class="fensterkopf"><h2 id="f-titel"></h2><button id="f-zu">Schließen</button></div>
   <div class="filter" id="f-dateien"></div>
@@ -261,7 +349,7 @@ tr:last-child td{border-bottom:0}
 <script type="application/json" id="daten">__DATEN__</script>
 <script>
 {
-const { faelle, vorlagen, dateien } = JSON.parse(document.getElementById('daten').textContent);
+const { faelle, vorlagen, dateien, baum } = JSON.parse(document.getElementById('daten').textContent);
 const $ = id => document.getElementById(id);
 const NAMEN = { kategorie: 'Kategorie', dringlichkeit: 'Dringlichkeit', kunde: 'Kunde', kontakt: 'Kontakt', adresse: 'Adresse', anliegen: 'Anliegen', gewuenschter_termin: 'Gewünschter Termin', rueckruf_noetig: 'Rückruf nötig', fehlende_angaben: 'Fehlende Angaben' };
 let stufe = 'alle', nurNull = false, gewaehlt = faelle[0]?.fall;
@@ -394,7 +482,7 @@ $('kopieren').onclick = async () => {
     $('kopieren').textContent = 'Markiert – bitte mit Cmd+C kopieren';
   }
 };
-const ANSICHTEN = { dashboard: 'ansicht', ablauf: 'ablauf', ohne: 'ohne', warum: 'warum' };
+const ANSICHTEN = { dashboard: 'ansicht', ablauf: 'ablauf', ohne: 'ohne', warum: 'warum', gelernt: 'gelernt', ordner: 'ordner' };
 function ansicht(name) {
   for (const [k, id] of Object.entries(ANSICHTEN)) {
     $(id).hidden = k !== name;
@@ -504,12 +592,100 @@ $('o-fragen').replaceChildren(...[
   return tr;
 }));
 const nutzen = FOLIEN.find(f => f.kaesten.includes('json'));
-$('o-link').href = REPO + nutzen.datei;
-$('o-link').textContent = nutzen.titel;
+for (const id of ['o-link', 'g-link']) {
+  $(id).href = REPO + nutzen.datei;
+  $(id).textContent = nutzen.titel;
+}
 
 const rollen = FOLIEN.find(f => f.kaesten.includes('skill'));
 $('w-link').href = REPO + rollen.datei;
 $('w-link').textContent = rollen.titel;
+
+// Ansicht „Ordnersystem“: [Muster, Typ, Erklärung, wer schreibt]. Der erste Treffer zählt, Ordner enden auf /
+const ORTE = [
+  [/^\.claude\/$/, '', 'Der Ordner für Claude Code. Hier sucht Claude nach Skills und Agenten. Auf dem Mac ist er versteckt.', 'Du legst ihn an.'],
+  [/^\.claude\/skills\/$/, 'Skill', 'Hier liegen alle Skills. Jeder Skill hat einen eigenen Ordner.', 'Du legst ihn an.'],
+  [/^\.claude\/skills\/[^/]+\/$/, 'Skill', 'Der Ordner eines Skills. Darin muss eine Datei SKILL.md liegen.', 'Du legst ihn an.'],
+  [/SKILL\.md$/, 'Skill', 'Der Skill: beschreibt Schritt für Schritt, was bei einem Notfall passiert. Claude lädt ihn nur, wenn er gebraucht wird.', 'Geschrieben vor der Arbeit, als Anweisung.'],
+  [/^\.claude\/agents\/$/, 'Agent', 'Hier liegen alle Agenten. Jeder Agent ist eine einzelne Datei.', 'Du legst ihn an.'],
+  [/^\.claude\/agents\//, 'Agent', 'Der Agent: schreibt den Text der Notfall-Antwort. Er darf nur lesen, nichts speichern und nichts senden.', 'Geschrieben vor der Arbeit, als Anweisung.'],
+  [/^ausgaben\/$/, 'JSON', 'Hier liegt das JSON. Zu jeder Mail gehört eine Datei mit demselben Namen: mail-1.txt wird zu mail-1.json.', 'Claude speichert hier die Ergebnisse.'],
+  [/\.json$/, 'JSON', 'Das Ergebnis zu einer Mail: neun feste Felder aus der Feldliste.', 'Von Claude erzeugt, von dir geprüft.'],
+  [/^CLAUDE\.md$/, 'Regeln', 'Die Regeln, die immer gelten. Claude liest sie bei jedem Start. Hier steht auch, dass JSON nach ausgaben/ gehört.', 'Geschrieben vor der Arbeit, als Anweisung.'],
+  [/^feldliste\.md$/, 'Regeln', 'Der Bauplan für das JSON: welche Felder es gibt und welche Werte erlaubt sind.', 'Geschrieben vor der Arbeit, als Anweisung.'],
+  [/^CLAUDE-ergaenzung/, '', 'Übungsvorlage aus dem Kurs. Ihr Inhalt ist bereits in die CLAUDE.md übernommen.', 'Kommt aus dem Kurspaket.'],
+  [/^postfach\/$/, '', 'Der Eingang: hier liegen die Kundenmails als Textdateien.', 'Hier legst du neue Mails ab.'],
+  [/^postfach\//, '', 'Eine Kundenmail. Das Original bleibt unverändert.', 'Vom Kunden geschrieben.'],
+  [/^entwuerfe\/$/, '', 'Hier landen die Antworten auf Notfälle, bevor sie gesendet werden.', 'Der Skill speichert hier.'],
+  [/^entwuerfe\//, '', 'Ein Antwort-Entwurf. Gesendet wird er erst nach deinem Ja.', 'Text vom Agenten, gespeichert über den Skill.'],
+  [/^vorlagen\/$/, '', 'Drei Antworttexte, je einer für hoch, normal und niedrig.', 'Du kannst sie ändern.'],
+  [/^vorlagen\//, '', 'Ein Antworttext mit Platzhaltern. Das Dashboard füllt sie mit den Werten aus dem JSON.', 'Du kannst ihn ändern.'],
+  [/^dashboard\/$/, '', 'Die Technik hinter dieser Seite.', 'Hier musst du nichts ändern.'],
+  [/bauen\.py$/, '', 'Liest alle JSON-Dateien, prüft sie und baut daraus die index.html.', 'Hier musst du nichts ändern.'],
+  [/^dashboard\//, '', 'Gehört zur Technik des Dashboards.', 'Hier musst du nichts ändern.'],
+  [/^index\.html$/, '', 'Diese Seite. Ein Doppelklick öffnet sie im Browser.', 'Wird vom Skript erzeugt, nicht von Hand ändern.'],
+  [/^start-/, '', 'Startdatei: baut das Dashboard neu und öffnet es. Braucht Python 3.', 'Hier musst du nichts ändern.'],
+  [/LIESMICH/, '', 'Eine kurze Erklärung zum Lesen.', 'Kommt aus dem Kurspaket.'],
+];
+const ort = pfad => ORTE.find(([muster]) => muster.test(pfad)) ?? [null, '', 'Eine weitere Datei im Projekt.', ''];
+const texte = new Map(Object.values(dateien).flat().map(d => [d.pfad, d.text]));
+
+// Aus den Dateipfaden Zeilen machen: Ordner zuerst, dann Dateien
+function zeilen(pfade, basis = '') {
+  const ordner = new Map(), blaetter = [];
+  for (const p of pfade) {
+    const rest = p.slice(basis.length), i = rest.indexOf('/');
+    if (i < 0) { blaetter.push(p); continue; }
+    const o = basis + rest.slice(0, i + 1);
+    ordner.set(o, [...(ordner.get(o) ?? []), p]);
+  }
+  return [...[...ordner].flatMap(([o, kinder]) => [o, ...zeilen(kinder, o)]), ...blaetter];
+}
+const alleZeilen = zeilen(baum);
+let typ = 'Alles', stelle = 'ausgaben/';
+
+function zeigeOrdner() {
+  $('o-typen').replaceChildren(...['Alles', 'JSON', 'Skill', 'Agent', 'Regeln'].map(t => {
+    const b = el('button', t);
+    b.id = 'typ-' + t;
+    b.setAttribute('aria-pressed', t === typ);
+    b.onclick = () => {
+      typ = t;
+      // Bei Auswahl direkt die erste passende Datei zeigen
+      if (t !== 'Alles') stelle = alleZeilen.find(p => ort(p)[1] === t && !p.endsWith('/')) ?? stelle;
+      zeigeOrdner();
+      $(b.id).focus();
+    };
+    return b;
+  }));
+  const passt = p => typ === 'Alles' || ort(p)[1] === typ;
+  $('baum').replaceChildren(...alleZeilen.map(p => {
+    const istOrdner = p.endsWith('/'), teile = p.split('/').filter(Boolean);
+    const b = el('button', '', istOrdner ? 'ordner' : '');
+    b.style.paddingLeft = 8 + (teile.length - 1) * 22 + 'px';
+    b.append(el('span', teile.at(-1) + (istOrdner ? '/' : '')));
+    const t = ort(p)[1];
+    if (t) b.append(el('span', t, 'marke t-' + t.toLowerCase()));
+    // Übergeordnete Ordner eines Treffers bleiben deutlich sichtbar
+    if (!passt(p) && !(istOrdner && alleZeilen.some(q => q.startsWith(p) && passt(q)))) b.classList.add('blass');
+    b.setAttribute('aria-current', p === stelle);
+    b.onclick = () => {
+      stelle = p;
+      zeigeOrdner();
+      $('baum').children[alleZeilen.indexOf(p)].focus();
+      if (innerWidth <= 700) $('o-detail').scrollIntoView();
+    };
+    return b;
+  }));
+  const [, , info, wer] = ort(stelle);
+  $('o-name').textContent = stelle;
+  $('o-info').textContent = info;
+  $('o-wer').textContent = wer;
+  $('o-inhalt').hidden = !texte.has(stelle);
+  $('o-inhalt').textContent = texte.get(stelle) ?? '';
+  $('o-inhalt').scrollTop = 0;
+}
+zeigeOrdner();
 
 uebersicht();
 zeigen();

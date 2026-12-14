@@ -10,11 +10,13 @@ So startest du:
 
 Du musst nichts installieren. Nur die Links zu den Folien brauchen Internet.
 
-Oben auf der Seite gibt es vier Ansichten:
+Oben auf der Seite gibt es sechs Ansichten:
 - Dashboard: alle Fälle mit Filtern und Antworten
 - So funktioniert es: Schaubild zum Anklicken
 - Ohne JSON: der Vergleich
 - Warum kein Skill?: wann CLAUDE.md reicht, mit kleinem Selbsttest
+- Heute gelernt: die fünf Schritte und warum JSON in Zukunft nützt
+- Ordnersystem: wo JSON, Skills und Agenten liegen
 
 ------------------------------------------------------------
 ZUSATZ: Nur nötig, wenn du Mails oder Dateien änderst

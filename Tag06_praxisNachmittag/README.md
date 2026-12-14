@@ -20,6 +20,8 @@ Du musst nichts installieren.
 | So funktioniert es | Schaubild: Klick auf einen Kasten zeigt die echte Datei |
 | Ohne JSON | Dieselbe Mail einmal mit und einmal ohne JSON |
 | Warum kein Skill? | Wann CLAUDE.md reicht und wann Skill oder Agent nötig sind, mit Selbsttest |
+| Heute gelernt | Die fünf Schritte des Tages und warum JSON auch in Zukunft nützt |
+| Ordnersystem | Wo JSON, Skills und Agenten liegen, zum Anklicken |
 
 ## Zusatz: Python 3 installieren
 

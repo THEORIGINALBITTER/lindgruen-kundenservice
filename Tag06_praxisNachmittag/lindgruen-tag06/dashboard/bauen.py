@@ -67,7 +67,14 @@ dateien = {
     for kasten, liste in VORSCHAU.items()
 }
 
-inhalt = json.dumps({"faelle": faelle, "vorlagen": vorlagen, "dateien": dateien}, ensure_ascii=False).replace("<", "\\u003c")
+# Alle Dateien für die Ansicht „Ordnersystem“
+UNSICHTBAR = {".DS_Store", "__pycache__", ".git", "settings.local.json"}
+baum = sorted({"index.html"} | {
+    d.relative_to(PROJEKT).as_posix() for d in PROJEKT.rglob("*")
+    if d.is_file() and not UNSICHTBAR & set(d.relative_to(PROJEKT).parts)
+})
+
+inhalt = json.dumps({"faelle": faelle, "vorlagen": vorlagen, "dateien": dateien, "baum": baum}, ensure_ascii=False).replace("<", "\\u003c")
 seite = (PROJEKT / "dashboard" / "seite.html").read_text(encoding="utf-8")
 (PROJEKT / "index.html").write_text(seite.replace("__DATEN__", inhalt), encoding="utf-8")
 print(f"index.html gebaut: {len(faelle)} Fälle")
