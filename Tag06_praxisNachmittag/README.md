@@ -63,7 +63,7 @@ Erscheint `Python 3.` und eine Nummer, ist alles gut.
 | **Windows** | `start-windows.bat` |
 | **Mac** | `start-mac.command` |
 
-Das Dashboard wird neu gebaut und öffnet sich im Browser. Lass das schwarze oder weiße Textfenster dabei offen. Zum Beenden schließt du es.
+Es öffnen sich zwei Fenster: ein Fenster mit Text und dein Browser mit dem Dashboard. Das Textfenster ist der Motor, lass es offen, solange du arbeitest. Bist du fertig, schließe einfach beide Fenster.
 
 ### Wenn etwas nicht klappt
 

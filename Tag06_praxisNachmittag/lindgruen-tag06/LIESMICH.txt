@@ -43,6 +43,10 @@ Dashboard neu bauen:
 Windows: Doppelklick auf start-windows.bat
 Mac:     Doppelklick auf start-mac.command
 
+Es öffnen sich zwei Fenster: ein Fenster mit Text und dein Browser
+mit dem Dashboard. Das Textfenster ist der Motor, lass es offen,
+solange du arbeitest. Bist du fertig, schließe einfach beide Fenster.
+
 Sicherheitswarnung?
 Windows: "Weitere Informationen", dann "Trotzdem ausführen".
 Mac: Systemeinstellungen, "Datenschutz & Sicherheit", "Dennoch öffnen".
