@@ -16,9 +16,37 @@ Oben auf der Seite gibt es vier Ansichten:
 - Ohne JSON: der Vergleich
 - Warum kein Skill?: wann CLAUDE.md reicht, mit kleinem Selbsttest
 
-Zusatz für später (braucht Python 3, kostenlos von python.org):
-Nach neuen Mails oder geänderten Dateien wird das Dashboard neu gebaut.
+------------------------------------------------------------
+ZUSATZ: Nur nötig, wenn du Mails oder Dateien änderst
+------------------------------------------------------------
+
+Dann wird das Dashboard neu gebaut. Dafür brauchst du Python 3.
+Es ist kostenlos, du installierst es nur einmal.
+
+Python unter Windows installieren:
+1. https://www.python.org/downloads/ öffnen.
+2. NICHT den großen Knopf "Download Python install manager" nehmen.
+   In der Zeile darunter ("Or get the standalone installer for ...")
+   auf "Python 3...." klicken.
+3. Die heruntergeladene Datei öffnen.
+4. WICHTIG: Unten den Haken bei "Add python.exe to PATH" setzen.
+5. Auf "Install Now" klicken und warten, bis es fertig ist.
+
+Python auf dem Mac installieren:
+1. https://www.python.org/downloads/ öffnen.
+2. Auf den Knopf "Download Python 3...." klicken.
+3. Die heruntergeladene Datei öffnen.
+4. Mit "Fortfahren" durchklicken, Lizenz zustimmen, "Installieren".
+   Dein Mac fragt nach deinem Passwort, das ist normal.
+
+Dashboard neu bauen:
 Windows: Doppelklick auf start-windows.bat
-Mac: Doppelklick auf start-mac.command
+Mac:     Doppelklick auf start-mac.command
+
+Sicherheitswarnung?
+Windows: "Weitere Informationen", dann "Trotzdem ausführen".
+Mac: Systemeinstellungen, "Datenschutz & Sicherheit", "Dennoch öffnen".
+
+Klappt etwas nicht: Doppelklick auf index.html geht immer.
 
 Alle Firmen, Personen und Daten sind erfunden.

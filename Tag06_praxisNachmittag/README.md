@@ -21,13 +21,57 @@ Du musst nichts installieren.
 | Ohne JSON | Dieselbe Mail einmal mit und einmal ohne JSON |
 | Warum kein Skill? | Wann CLAUDE.md reicht und wann Skill oder Agent nötig sind, mit Selbsttest |
 
-## Zusatz: Dashboard neu bauen
+## Zusatz: Python 3 installieren
 
-Nur nötig, wenn du Mails oder Dateien änderst. Dafür brauchst du [Python 3](https://www.python.org/downloads/).
+**Brauchst du das?** Zum Ansehen nicht, dafür reicht der Doppelklick auf `index.html`. Python brauchst du nur, wenn du Mails oder Dateien änderst und das Dashboard danach neu bauen willst. Python ist kostenlos, du installierst es nur einmal.
 
-- **Windows:** Doppelklick auf `start-windows.bat`
-- **Mac:** Doppelklick auf `start-mac.command`
+### Windows
 
-Meldet sich dabei eine Sicherheitswarnung: unter Windows „Weitere Informationen“ und „Trotzdem ausführen“, auf dem Mac in den Systemeinstellungen unter „Datenschutz & Sicherheit“ freigeben.
+1. Öffne [python.org/downloads](https://www.python.org/downloads/).
+2. Nimm **nicht** den großen Knopf „Download Python install manager“. Klicke in der Zeile darunter („Or get the standalone installer for …“) auf **Python 3.…**.
+3. Öffne die heruntergeladene Datei, sie heißt ungefähr `python-3.15.3-amd64.exe`.
+4. **Wichtig:** Setze unten im Fenster den Haken bei **„Add python.exe to PATH“**. Ohne den Haken findet Windows Python später nicht.
+5. Klicke auf **„Install Now“** und warte, bis „Setup was successful“ erscheint. Dann „Close“.
+
+**Prüfen, ob es geklappt hat:** Windows-Taste drücken, `cmd` tippen, Enter. Dann eingeben:
+
+```
+python --version
+```
+
+Erscheint `Python 3.` und eine Nummer, ist alles gut.
+
+### Mac
+
+1. Öffne [python.org/downloads](https://www.python.org/downloads/).
+2. Klicke auf den Knopf **„Download Python 3.…“**.
+3. Öffne die heruntergeladene Datei, sie heißt ungefähr `python-3.15.3-macos11.pkg`.
+4. Klicke dich mit **„Fortfahren“** durch, stimme der Lizenz zu und klicke auf **„Installieren“**. Dein Mac fragt nach deinem Passwort, das ist normal.
+
+**Prüfen, ob es geklappt hat:** Cmd + Leertaste drücken, `Terminal` tippen, Enter. Dann eingeben:
+
+```
+python3 --version
+```
+
+Erscheint `Python 3.` und eine Nummer, ist alles gut.
+
+## Dashboard neu bauen
+
+| | Doppelklick auf |
+|---|---|
+| **Windows** | `start-windows.bat` |
+| **Mac** | `start-mac.command` |
+
+Das Dashboard wird neu gebaut und öffnet sich im Browser. Lass das schwarze oder weiße Textfenster dabei offen. Zum Beenden schließt du es.
+
+### Wenn etwas nicht klappt
+
+| Problem | Lösung |
+|---|---|
+| Windows: „Der Computer wurde durch Windows geschützt“ | „Weitere Informationen“, dann „Trotzdem ausführen“ |
+| Mac: Datei kann nicht geöffnet werden | Systemeinstellungen → „Datenschutz & Sicherheit“ → nach unten scrollen → „Dennoch öffnen“ |
+| „Python 3 fehlt“ | Python wie oben installieren. Unter Windows oft die Ursache: Der Haken bei „Add python.exe to PATH“ fehlte. Dann das Installationsprogramm noch einmal starten. |
+| Es klappt trotzdem nicht | Doppelklick auf `index.html`, das geht immer |
 
 Der Ordner [`lindgruen-tag06`](lindgruen-tag06) zeigt dieselben Dateien wie die ZIP, zum Ansehen auf GitHub.
