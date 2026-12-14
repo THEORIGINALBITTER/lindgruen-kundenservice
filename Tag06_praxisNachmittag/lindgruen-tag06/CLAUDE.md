@@ -40,4 +40,5 @@
 - Nach jedem neuen oder geänderten JSON in `ausgaben/` ohne Aufforderung `python3 dashboard/bauen.py` im Projektordner ausführen. Bei Notfällen erst, wenn der Entwurf gespeichert ist.
 - Ebenso nach Änderungen in `postfach/`, `vorlagen/`, `entwuerfe/`, an `feldliste.md`, `CLAUDE.md`, am Skill oder Agenten `notfall-mail` oder in `dashboard/`. Das Schaubild zeigt die Inhalte dieser Dateien.
 - Meldet das Skript einen Fehler, das JSON anhand von `feldliste.md` und der Quellmail korrigieren, nicht die Prüfung umgehen.
+- Neue Mails in `postfach/` zeigt das Dashboard von selbst an, wenn es über die Startdatei läuft. „Auslesen“ ruft Claude Code auf, zeigt die Felder zur Prüfung und speichert erst nach Klick auf „Speichern“. Bei `hoch` entsteht danach der Entwurf. Das Dashboard sendet nichts.
 - `null` bleibt im JSON stehen. Im Dashboard heißt es „keine Angabe“, in den Antworten entfällt die Zeile.

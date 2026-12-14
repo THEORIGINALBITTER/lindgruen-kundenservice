@@ -8,7 +8,7 @@ So startest du:
 2. Den Ordner "lindgruen-tag06" öffnen.
 3. Doppelklick auf index.html. Fertig, das Dashboard öffnet sich im Browser.
 
-Du musst nichts installieren. Nur die Links zu den Folien brauchen Internet.
+Zum Ansehen musst du nichts installieren. Nur die Links zu den Folien brauchen Internet.
 
 Oben auf der Seite gibt es sechs Ansichten:
 - Dashboard: alle Fälle mit Filtern und Antworten
@@ -49,10 +49,24 @@ Es öffnen sich zwei Fenster: ein Fenster mit Text und dein Browser
 mit dem Dashboard. Das Textfenster ist der Motor, lass es offen,
 solange du arbeitest. Bist du fertig, schließe einfach beide Fenster.
 
+Neue Mail auslesen und beantworten:
+Dafür brauchst du zusätzlich Claude Code, installiert und angemeldet:
+https://code.claude.com/docs/de/setup
+Der Mailtext geht an Claude und zählt auf dein Claude-Konto.
+Nimm nur erfundene Mails, keine echten Kundendaten.
+1. Dashboard mit der Startdatei öffnen, nicht über index.html.
+2. Eine Mail als .txt in den Ordner "postfach" legen.
+3. Nach etwa 5 Sekunden steht oben "Neu im Postfach".
+   Auf "Auslesen" klicken.
+4. Felder mit der Mail vergleichen, dann "Speichern" oder "Verwerfen".
+5. Bei einem Notfall schreibt Claude sofort den Antwort-Entwurf.
+   Sonst füllt das Dashboard die Vorlage aus.
+Gesendet wird nichts. Lies jeden Entwurf genau, Claude kann Fehler machen.
+
 Sicherheitswarnung?
 Windows: "Weitere Informationen", dann "Trotzdem ausführen".
 Mac: Systemeinstellungen, "Datenschutz & Sicherheit", "Dennoch öffnen".
 
-Klappt etwas nicht: Doppelklick auf index.html geht immer.
+Klappt etwas nicht: Doppelklick auf index.html, Ansehen geht immer.
 
 Alle Firmen, Personen und Daten sind erfunden.

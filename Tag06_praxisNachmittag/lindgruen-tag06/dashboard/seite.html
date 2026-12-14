@@ -10,7 +10,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,-apple-system,"Segoe UI",Roboto,sans-serif}
 #titel>div,#uebersicht,main,#tabelle,#ablauf,#ohne,#warum,#gelernt,#ordner{max-width:1240px;margin:auto;padding:24px max(16px,3vw)}
-html{scroll-padding-top:110px}
+html{scroll-padding-top:110px;overflow-anchor:none}
 #titel{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--linie)}
 #titel>div{padding-block:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
 #titel .filter{margin:0;gap:6px}#titel nav button{padding:8px 10px;font-size:15px}
@@ -88,6 +88,15 @@ dialog .filter{margin:14px 0 0}
 .z1{grid-row:1}.z2{grid-row:2}.z3{grid-row:3}
 .nurhoch{grid-column:1/3;grid-row:3;align-self:center}
 #uebersicht{padding-block:0}
+#eingang{max-width:1240px;margin:auto;padding:24px max(16px,3vw) 0}
+#eingang>div{background:var(--flaeche);border:2px solid var(--akzent);border-radius:12px;padding:16px 20px}
+#eingang h2{font-size:18px}
+.neu{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;border-top:1px solid var(--linie);margin-top:12px;padding-top:12px}
+.neu p{flex:1 1 20em;overflow-wrap:anywhere}
+.haupt{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+#p-mail{max-height:24vh;overflow:auto;margin-top:14px}
+#pruefen dl{margin-bottom:16px}
 h1{font-size:30px;line-height:1.1;margin:0 0 4px;font-weight:600}
 h2{font-size:22px;line-height:1.2;margin:0}
 h3{font-size:16px;margin:24px 0 8px}
@@ -327,7 +336,23 @@ tr:last-child td{border-bottom:0}
   <pre id="f-text" tabindex="0"></pre>
   <p id="f-folie">Passende Folie: <a id="f-link" target="_blank" rel="noopener"></a></p>
 </dialog>
+<dialog id="pruefen" aria-labelledby="p-titel">
+  <div class="fensterkopf"><h2 id="p-titel"></h2><button id="p-zu">Verwerfen</button></div>
+  <p>Vergleiche die Felder mit der Mail. Stimmt etwas nicht, klicke auf „Verwerfen“ und lies die Mail noch einmal aus. Gespeichert wird erst mit „Speichern“.</p>
+  <pre id="p-mail" tabindex="0"></pre>
+  <p class="fehlt" id="p-hinweis"></p>
+  <dl id="p-felder"></dl>
+  <p class="leise" id="p-folge"></p>
+  <div class="filter"><button class="haupt" id="p-speichern">Speichern</button></div>
+  <p class="fehlt" id="p-fehler" role="alert"></p>
+</dialog>
 <div id="ansicht">
+<section id="eingang" aria-label="Neue Mails" hidden><div>
+  <h2 id="e-titel"></h2>
+  <p class="leise" id="e-info"></p>
+  <div id="e-liste"></div>
+  <p id="e-meldung" role="status"></p>
+</div></section>
 <section id="uebersicht" aria-label="Übersicht">
   <div class="zahlen" id="zahlen"></div>
   <div class="diagramme">
@@ -347,7 +372,8 @@ tr:last-child td{border-bottom:0}
     <h3 id="vorlagentitel"></h3>
     <p class="leise" id="empfaenger"></p>
     <pre id="antwort"></pre>
-    <button id="kopieren">Text kopieren</button>
+    <div class="filter" style="margin:0"><button id="kopieren">Text kopieren</button><button class="haupt" id="schreiben">Antwort schreiben</button></div>
+    <p id="schreibstand" role="status" style="margin-top:12px"></p>
   </section>
 </main>
 <section id="tabelle">
@@ -363,7 +389,9 @@ tr:last-child td{border-bottom:0}
 const { faelle, vorlagen, dateien, baum } = JSON.parse(document.getElementById('daten').textContent);
 const $ = id => document.getElementById(id);
 const NAMEN = { kategorie: 'Kategorie', dringlichkeit: 'Dringlichkeit', kunde: 'Kunde', kontakt: 'Kontakt', adresse: 'Adresse', anliegen: 'Anliegen', gewuenschter_termin: 'Gewünschter Termin', rueckruf_noetig: 'Rückruf nötig', fehlende_angaben: 'Fehlende Angaben' };
-let stufe = 'alle', nurNull = false, gewaehlt = faelle[0]?.fall;
+let stufe = 'alle', nurNull = false, gewaehlt = sessionStorage.getItem('fall') ?? faelle[0]?.fall;
+
+let server = null, beschaeftigt = false;  // Antwort von start.py, null ohne Server
 
 const nullFelder = f => Object.keys(NAMEN).filter(k => f.daten[k] === null);
 const inStufe = f => stufe === 'alle' || f.daten.dringlichkeit === stufe;
@@ -478,9 +506,12 @@ function zeigen() {
     const w = f.daten[k];
     return [el('dt', NAMEN[k]), el('dd', anzeige(w), w === null ? 'fehlt' : '')];
   }));
-  $('vorlagentitel').textContent = `Antwort nach Vorlage „${f.daten.dringlichkeit}“`;
+  // Gibt es einen geschriebenen Entwurf, zählt er und nicht die Vorlage
+  const entwurf = dateien.entwurf.find(d => d.pfad === `entwuerfe/${f.fall}.txt`)?.text;
+  $('vorlagentitel').textContent = entwurf ? `Notfall-Antwort (${f.entwurf})` : `Antwort nach Vorlage „${f.daten.dringlichkeit}“`;
+  $('schreiben').hidden = !server?.claude || f.daten.dringlichkeit !== 'hoch' || !!entwurf;
   $('empfaenger').textContent = 'An: ' + (f.empfaenger ?? 'keine Mailadresse in der Quellmail');
-  $('antwort').textContent = fuellen(f);
+  $('antwort').textContent = entwurf ? entwurf.replace(/\r/g, '').split('\n\n').slice(1).join('\n\n').trim() : fuellen(f);
   $('kopieren').textContent = 'Text kopieren';
 }
 
@@ -704,8 +735,125 @@ function zeigeOrdner() {
 }
 zeigeOrdner();
 
+// Neue Mails: start.py meldet, was im Postfach noch kein JSON hat
+async function api(weg, daten) {
+  const r = await fetch('/api/' + weg, daten && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(daten) })
+    .catch(() => { throw Error('Der Server antwortet nicht. Bitte die Startdatei noch einmal öffnen.'); });
+  const antwort = await r.json();
+  if (!r.ok) throw Error(antwort.fehler);
+  return antwort;
+}
+
+function zeigeEingang() {
+  const neu = server?.neu ?? [], meldung = $('e-meldung').textContent;
+  $('eingang').hidden = !neu.length && !meldung;
+  $('zu-dashboard').textContent = neu.length ? `Dashboard (${neu.length} neu)` : 'Dashboard';
+  $('e-titel').textContent = neu.length ? `Neu im Postfach: ${neu.length} ${neu.length === 1 ? 'Mail' : 'Mails'}` : 'Hinweis';
+  $('e-info').textContent = !neu.length ? '' : server.claude
+    ? 'Noch nicht ausgelesen. Claude braucht dafür etwa 20 Sekunden und nutzt dein Claude-Konto.'
+    : 'Claude Code ist auf diesem Rechner nicht installiert. Öffne den Projektordner in Claude und schreibe: „Lies die neue Mail aus.“';
+  $('e-liste').replaceChildren(...neu.map(m => {
+    const z = el('div', '', 'neu'), b = el('button', 'Auslesen', 'haupt');
+    const p = el('p', '');
+    p.append(el('b', m.fall + '.txt'), ' ' + (m.text.match(/^Betreff:[ \t]*(.+)$/m)?.[1] ?? 'ohne Betreff'));
+    b.setAttribute('aria-label', m.fall + ' auslesen');
+    b.disabled = beschaeftigt || !server.claude;
+    b.onclick = () => auslesen(m);
+    z.append(p, b);
+    return z;
+  }));
+}
+
+function melde(text, fehler) {
+  $('e-meldung').textContent = text;
+  $('e-meldung').className = fehler ? 'fehlt' : '';
+  $('e-meldung').style.marginTop = text ? '12px' : '';
+  zeigeEingang();
+}
+
+async function postfachLesen() {
+  if (beschaeftigt) return;
+  try {
+    const neu = await api('status');
+    if (JSON.stringify(neu) === JSON.stringify(server)) return;
+    server = neu;
+  } catch { return; }
+  zeigeEingang();
+  zeigen();
+}
+
+let pruefling = null;
+async function auslesen(mail) {
+  beschaeftigt = true;
+  melde(`Claude liest ${mail.fall} aus …`);
+  try {
+    const { daten, hinweise } = await api('auslesen', { fall: mail.fall });
+    pruefling = { fall: mail.fall, daten };
+    $('p-titel').textContent = `${mail.fall}: Stimmt das so?`;
+    $('p-mail').textContent = mail.text;
+    $('p-hinweis').textContent = hinweise.length
+      ? `Steht nicht wörtlich in der Mail, bitte genau prüfen: ${hinweise.map(k => NAMEN[k]).join(', ')}` : '';
+    $('p-felder').replaceChildren(...Object.keys(NAMEN).flatMap(k =>
+      [el('dt', NAMEN[k]), el('dd', anzeige(daten[k]), daten[k] === null ? 'fehlt' : daten[k] === 'hoch' ? 'hoch' : '')]));
+    $('p-folge').textContent = daten.dringlichkeit === 'hoch'
+      ? 'Notfall: Nach dem Speichern schreibt Claude sofort den Antwort-Entwurf. Gesendet wird nichts.'
+      : `Nach dem Speichern füllt das Dashboard die Vorlage „${daten.dringlichkeit}“ aus. Gesendet wird nichts.`;
+    $('p-fehler').textContent = '';
+    melde('');
+    $('pruefen').showModal();
+  } catch (f) { melde(f.message, true); }
+  beschaeftigt = false;
+  zeigeEingang();
+}
+
+function neuLaden(fall, meldung = '') {
+  sessionStorage.setItem('fall', fall);
+  sessionStorage.setItem('meldung', meldung);
+  location.reload();
+}
+
+$('p-zu').onclick = () => $('pruefen').close();
+$('p-speichern').onclick = async () => {
+  const { fall, daten } = pruefling;
+  beschaeftigt = true;
+  $('p-speichern').disabled = $('p-zu').disabled = true;
+  try {
+    const { notfall } = await api('speichern', { fall, daten });
+    if (!notfall) return neuLaden(fall);
+    $('pruefen').close();
+    melde(`${fall} ist gespeichert. Claude schreibt jetzt die Notfall-Antwort …`);
+    try { await api('antwort', { fall }); neuLaden(fall); }
+    catch (f) { neuLaden(fall, f.message); }
+  } catch (f) {
+    $('p-fehler').textContent = f.message;
+    beschaeftigt = false;
+    $('p-speichern').disabled = $('p-zu').disabled = false;
+  }
+};
+
+$('schreiben').onclick = async () => {
+  const fall = gewaehlt;
+  beschaeftigt = $('schreiben').disabled = true;
+  $('schreibstand').className = '';
+  $('schreibstand').textContent = 'Claude schreibt die Antwort …';
+  zeigeEingang();
+  try { await api('antwort', { fall }); neuLaden(fall); }
+  catch (f) {
+    $('schreibstand').className = 'fehlt';
+    $('schreibstand').textContent = f.message;
+    beschaeftigt = $('schreiben').disabled = false;
+    zeigeEingang();
+  }
+};
+
 uebersicht();
 zeigen();
+if (location.protocol !== 'file:') {
+  melde(sessionStorage.getItem('meldung') ?? '', true);
+  sessionStorage.removeItem('meldung');
+  postfachLesen();
+  setInterval(postfachLesen, 5000);
+}
 }
 </script>
 </body>

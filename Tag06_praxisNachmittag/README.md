@@ -10,7 +10,7 @@ Von der Kundenmail zum Dashboard, am Beispiel Lindgrün Haustechnik. Alle Daten 
 2. **Ordner `lindgruen-tag06` öffnen.**
 3. **Doppelklick auf `index.html`.** Das Dashboard öffnet sich im Browser.
 
-Du musst nichts installieren.
+Zum Ansehen musst du nichts installieren.
 
 ## Was du siehst
 
@@ -67,6 +67,18 @@ Erscheint `Python 3.` und eine Nummer, ist alles gut.
 
 Es öffnen sich zwei Fenster: ein Fenster mit Text und dein Browser mit dem Dashboard. Das Textfenster ist der Motor, lass es offen, solange du arbeitest. Bist du fertig, schließe einfach beide Fenster.
 
+## Zusatz: Neue Mail auslesen und beantworten
+
+**Das brauchst du:** Python 3 (siehe oben) und [Claude Code](https://code.claude.com/docs/de/setup), installiert und angemeldet. Der Mailtext geht an Claude und zählt auf dein Claude-Konto. Nimm deshalb nur erfundene Mails, keine echten Kundendaten.
+
+1. Starte das Dashboard mit der **Startdatei** (Tabelle oben), nicht über `index.html`.
+2. Lege eine Mail als `.txt` in den Ordner `postfach`. Zum Üben: [`mail-4.txt`](../tag-06/postfach/mail-4.txt) öffnen und oben rechts auf das Download-Symbol klicken.
+3. Nach etwa 5 Sekunden steht oben im Dashboard **„Neu im Postfach“**. Klicke auf **„Auslesen“**.
+4. Vergleiche die Felder mit der Mail. Stimmt alles, klicke auf **„Speichern“**, sonst auf „Verwerfen“.
+5. Bei einem Notfall schreibt Claude sofort den Antwort-Entwurf. Sonst füllt das Dashboard die Vorlage aus.
+
+Gesendet wird nichts. Lies jeden Entwurf genau: Claude kann Fehler machen oder etwas dazuerfinden.
+
 ### Wenn etwas nicht klappt
 
 | Problem | Lösung |
@@ -74,6 +86,8 @@ Es öffnen sich zwei Fenster: ein Fenster mit Text und dein Browser mit dem Dash
 | Windows: „Der Computer wurde durch Windows geschützt“ | „Weitere Informationen“, dann „Trotzdem ausführen“ |
 | Mac: Datei kann nicht geöffnet werden | Systemeinstellungen → „Datenschutz & Sicherheit“ → nach unten scrollen → „Dennoch öffnen“ |
 | „Python 3 fehlt“ | Python wie oben installieren. Unter Windows oft die Ursache: Der Haken bei „Add python.exe to PATH“ fehlte. Dann das Installationsprogramm noch einmal starten. |
-| Es klappt trotzdem nicht | Doppelklick auf `index.html`, das geht immer |
+| Neue Mail erscheint nicht | Dashboard über die Startdatei öffnen. Die Mail muss auf `.txt` enden, nicht auf `.rtf` oder `.docx`. |
+| „Claude Code ist auf diesem Rechner nicht installiert“ | Claude Code installieren, anmelden, dann die Startdatei neu öffnen |
+| Es klappt trotzdem nicht | Doppelklick auf `index.html`: Ansehen geht immer |
 
 Der Ordner [`lindgruen-tag06`](lindgruen-tag06) zeigt dieselben Dateien wie die ZIP, zum Ansehen auf GitHub.
