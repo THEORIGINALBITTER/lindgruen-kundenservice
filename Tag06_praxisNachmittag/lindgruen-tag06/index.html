@@ -72,6 +72,7 @@ a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
 #folien{margin-top:36px}
 #folienliste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 #folienliste a{display:block;background:var(--flaeche);border:1px solid var(--linie);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+#folienliste a:last-child:nth-child(odd){grid-column:1/-1}
 #folienliste a:hover{border-color:var(--ink)}
 #folienliste b{display:block;text-decoration:underline;text-underline-offset:3px}
 #f-folie{margin-top:12px}
@@ -248,11 +249,21 @@ tr:last-child td{border-bottom:0}
   <p>In fünf Schritten von der Kundenmail zu Daten, mit denen ein Programm arbeiten kann.</p>
   <div class="schaubild">
     <div class="kasten weiter s1 z1"><h3>1. Mail verstehen</h3><p>Freier Text ist für Menschen gemacht. Jede Mail sieht anders aus.</p><p class="bsp"><b>Programme brauchen eine feste Ordnung.</b></p></div>
-    <div class="kasten weiter s2 z1"><h3>2. Feldliste festlegen</h3><p>Wir bestimmen vorher, welche Angaben wir brauchen.</p><p class="bsp"><b>Erst der Bauplan, dann die KI.</b></p></div>
+    <div class="kasten weiter s2 z1"><h3>2. Feldliste festlegen</h3><p>Wir bestimmen vorher, welche Angaben wir brauchen.</p><p class="bsp"><b>Erst der Bauplan, dann die KI.</b><br><a href="#bauplan">Immer nötig?</a></p></div>
     <div class="kasten weiter s3 z1"><h3>3. JSON erzeugen</h3><p>Die KI füllt die Felder aus, immer gleich aufgebaut.</p><p class="bsp"><b>Was fehlt, ist null. Nichts erfinden.</b></p></div>
     <div class="kasten weiter s4 z1"><h3>4. Ergebnis prüfen</h3><p>Wir vergleichen das JSON mit der Mail.</p><p class="bsp"><b>Die KI schreibt, der Mensch prüft.</b></p></div>
     <div class="kasten s5 z1"><h3>5. Daten nutzen</h3><p>Daraus werden Zahlen, Filter und Antworten.</p><p class="bsp"><b>Einmal auslesen, vielfach nutzen.</b></p></div>
   </div>
+
+  <h2 id="bauplan">Gehört eine Feldliste immer dazu?</h2>
+  <p>Nur, wenn strukturierte Daten herauskommen sollen. Die Feldliste ist der Bauplan für das Ergebnis.</p>
+  <div class="paar">
+    <section><h3>Ja, Feldliste nötig</h3><p>Mails als JSON speichern, Rechnungen in eine Tabelle übertragen: Ein Programm arbeitet mit dem Ergebnis weiter.</p></section>
+    <section><h3>Nein, geht auch ohne</h3><p>Eine Mail zusammenfassen, eine Antwort schreiben: Nur ein Mensch liest das Ergebnis.</p></section>
+  </div>
+  <p class="merksatz">Erst überlegen, was herauskommen soll, dann die KI starten.</p>
+  <p style="margin-top:16px">Merkblatt im Kurs-Repo: <a id="m-link" target="_blank" rel="noopener"></a> (2 Seiten)<br>
+  Passende Folie im Kurs-Repo: <a id="b-link" target="_blank" rel="noopener"></a></p>
 
   <h2>Warum JSON auch in Zukunft sinnvoll ist</h2>
   <p>JSON ist die gemeinsame Sprache zwischen KI und Programmen. Durchgezogene Kästen haben wir heute gebaut, gestrichelte sind Möglichkeiten für später.</p>
@@ -497,6 +508,7 @@ const REPO = 'https://github.com/THEORIGINALBITTER/lindgruen-kundenservice/blob/
 const FOLIEN = [
   { titel: 'So funktioniert JSON bei Lindgrün', datei: 'tag-06/Tag6-Schaubild-So-funktioniert-JSON.pdf', text: 'Der ganze Weg auf einer Folie: Mail, Auslesen, JSON, Programme.', kaesten: ['mail', 'auslesen', 'bauen'] },
   { titel: 'Die Feldliste ist der Filter', datei: 'tag-06/Tag6-Schaubild-Merkblatt-Feldliste-als-Filter.pdf', text: 'Was ins JSON kommt und was nicht. Die Folie zeigt noch acht Felder, ohne Adresse.', kaesten: ['feldliste'] },
+  { titel: 'Die Feldliste ist der Bauplan', datei: 'tag-06/Tag6-Merkblatt-Feldliste-ist-der-Bauplan.pdf', text: 'Merkblatt: wann eine Feldliste nötig ist und was oft verwechselt wird.', kaesten: [] },
   { titel: 'Was ist JSON – und wozu brauche ich es?', datei: 'tag-06/Tag6-Was-ist-JSON-Folien.pdf', text: 'Grundbegriff, Nutzen und Alltag auf fünf Folien.', kaesten: ['json'] },
   { titel: 'Wer greift wo und wie?', datei: 'tag-05/Wer-greift-wo-Lindgruen.pdf', text: 'Tag 5: der Weg einer Mail durch CLAUDE.md, Skill, Agenten und Mensch.', kaesten: ['skill'] },
 ];
@@ -597,6 +609,11 @@ for (const id of ['o-link', 'g-link']) {
   $(id).textContent = nutzen.titel;
 }
 
+for (const [id, teil] of [['b-link', 'als-Filter'], ['m-link', 'ist-der-Bauplan']]) {
+  const f = FOLIEN.find(x => x.datei.includes(teil));
+  $(id).href = REPO + f.datei;
+  $(id).textContent = f.titel;
+}
 const rollen = FOLIEN.find(f => f.kaesten.includes('skill'));
 $('w-link').href = REPO + rollen.datei;
 $('w-link').textContent = rollen.titel;
