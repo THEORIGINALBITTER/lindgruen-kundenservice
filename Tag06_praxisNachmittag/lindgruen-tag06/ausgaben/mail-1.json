@@ -1,0 +1,11 @@
+{
+  "kategorie": "Termin",
+  "dringlichkeit": "normal",
+  "kunde": "Sabine Haller",
+  "kontakt": "0000 111222",
+  "adresse": "Rosenweg 4",
+  "anliegen": "Die Gas-Brennwertheizung klopft seit gestern laut, heizt aber noch.",
+  "gewuenschter_termin": "diese oder nächste Woche, am besten vormittags, ab 8 Uhr",
+  "rueckruf_noetig": false,
+  "fehlende_angaben": []
+}

@@ -1,0 +1,11 @@
+{
+  "kategorie": "Angebot",
+  "dringlichkeit": "niedrig",
+  "kunde": "Henrik Petersen",
+  "kontakt": "0000 333444",
+  "adresse": "Lindenallee 19",
+  "anliegen": "Die 27 Jahre alte Ölheizung soll im Sommer 2027 ersetzt werden, gewünscht sind ein Angebot und eine Liste der Unterlagen für die Besichtigung.",
+  "gewuenschter_termin": "gern an einem Samstag",
+  "rueckruf_noetig": false,
+  "fehlende_angaben": []
+}

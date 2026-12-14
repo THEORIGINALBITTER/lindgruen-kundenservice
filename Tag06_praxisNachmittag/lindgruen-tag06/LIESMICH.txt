@@ -1,0 +1,24 @@
+Tag 6 - Praxis am Nachmittag: Von der Mail zum Dashboard
+
+So startest du:
+
+1. ZIP zuerst entpacken.
+   Windows: Rechtsklick auf die ZIP, dann "Alle extrahieren".
+   Mac: Doppelklick auf die ZIP.
+2. Den Ordner "lindgruen-tag06" öffnen.
+3. Doppelklick auf index.html. Fertig, das Dashboard öffnet sich im Browser.
+
+Du musst nichts installieren. Nur die Links zu den Folien brauchen Internet.
+
+Oben auf der Seite gibt es vier Ansichten:
+- Dashboard: alle Fälle mit Filtern und Antworten
+- So funktioniert es: Schaubild zum Anklicken
+- Ohne JSON: der Vergleich
+- Warum kein Skill?: wann CLAUDE.md reicht, mit kleinem Selbsttest
+
+Zusatz für später (braucht Python 3, kostenlos von python.org):
+Nach neuen Mails oder geänderten Dateien wird das Dashboard neu gebaut.
+Windows: Doppelklick auf start-windows.bat
+Mac: Doppelklick auf start-mac.command
+
+Alle Firmen, Personen und Daten sind erfunden.

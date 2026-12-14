@@ -1,0 +1,14 @@
+{
+  "kategorie": "Termin",
+  "dringlichkeit": "hoch",
+  "kunde": "M. Sander",
+  "kontakt": "m.sander@example.net",
+  "adresse": null,
+  "anliegen": "Unter dem Waschbecken tropft es.",
+  "gewuenschter_termin": null,
+  "rueckruf_noetig": true,
+  "fehlende_angaben": [
+    "Adresse",
+    "Telefonnummer"
+  ]
+}

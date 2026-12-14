@@ -1,0 +1,14 @@
+Guten Tag {{kunde}},
+
+unseren Notdienst erreichen Sie unter 0800 000 000 0.
+
+Ihr Anliegen: {{anliegen}}
+
+Ihr Terminwunsch: {{gewuenschter_termin}}
+
+{{nachfragen}}
+
+Die Disposition meldet sich innerhalb von zwei Werktagen mit einem Terminvorschlag.
+
+Freundliche Grüße
+Ihr Service-Team der Lindgrün Haustechnik

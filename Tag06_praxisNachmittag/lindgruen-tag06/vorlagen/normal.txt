@@ -1,0 +1,16 @@
+Guten Tag {{kunde}},
+
+vielen Dank für Ihre Nachricht.
+
+Ihr Anliegen: {{anliegen}}
+
+Einsatzort: {{adresse}}
+
+Ihr Terminwunsch: {{gewuenschter_termin}}
+
+{{nachfragen}}
+
+Wir melden uns mit einem Terminvorschlag bei Ihnen.
+
+Freundliche Grüße
+Ihr Service-Team der Lindgrün Haustechnik
