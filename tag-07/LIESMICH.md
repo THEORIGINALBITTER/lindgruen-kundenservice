@@ -23,6 +23,8 @@ Lindgrün Haustechnik GmbH ist erfunden. Recherchiert wird in echten, öffentlic
 | `Tag7-Folien-Dozent-mit-Notizen.pdf` | dieselben Folien mit Notizen und Lösungen |
 | `Tag7-Vormittag-Sprechskript.pdf` | Sätze und Uhrzeiten, passend zu den Folien im Portal |
 | `Tag7-Dozentenleitfaden.pdf` | ganzer Tag, Lösungshinweise, Pannenhilfe |
+| `Tag7-Aufgabe-1-Schritt-fuer-Schritt.pdf` | Aufgabe 1 komplett durchgespielt |
+| `aufgabe-1-fertiges-beispiel/` | dieselbe JSON-Datei vorher und nachher |
 | `vorfuehrung-recherche-lindgruen.json` | Vorführung „Belege prüfen“ |
 
 Regel des Tages: Eine Quelle, die du nicht geöffnet hast, ist keine Quelle.

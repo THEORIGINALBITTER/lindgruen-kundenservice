@@ -1,0 +1,26 @@
+[
+  {
+    "aussage": "Label bietet laut fuer-gruender.de eine Aufgabenverwaltung mit Ticketsystem und ein Kundendienstmodul.",
+    "quelle": "https://www.fuer-gruender.de/wissen/unternehmen-fuehren/buchhaltung/handwerker-software-vergleich/handwerkersoftware-shk/",
+    "stand": "2026-11-04",
+    "geprueft": true
+  },
+  {
+    "aussage": "Trusted.de führt Meisterwerk als beste Software für Betriebe mit Wartungs- und Serviceaufträgen.",
+    "quelle": "https://trusted.de/handwerkersoftware",
+    "stand": "2026-03-09",
+    "geprueft": true
+  },
+  {
+    "aussage": "openHandwerk enthält ein Ticketsystem für das gemeinsame Service-Postfach.",
+    "quelle": "https://www.lexware.de/partner/openhandwerk/",
+    "stand": null,
+    "geprueft": false
+  },
+  {
+    "aussage": "Helpdesk-Software macht aus Anfragen Tickets mit einer zuständigen Person.",
+    "quelle": "https://www.drweb.de/helpdesk-software-vergleich/",
+    "stand": "2026-10-18",
+    "geprueft": null
+  }
+]
