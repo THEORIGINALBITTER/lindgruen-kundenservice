@@ -23,7 +23,7 @@ Lindgrün Haustechnik GmbH ist erfunden. Recherchiert wird in echten, öffentlic
 | `Tag7-Folie-null-true-false.pdf` | was die drei Werte in JSON bedeuten |
 | `Tag7-Arbeitsfolie-true-oder-false.pdf` | Gruppenarbeit: prüfen, freigeben, Empfehlung schreiben |
 | **`Tag7-Vormittag-Arbeitsblatt.pdf`** | **09:00 bis 12:00: Inhalt und Aufgaben in einem Blatt** |
-| `Tag7-Arbeitsblatt-Abteilungsmappe.pdf` | Nachmittag, ab Teil B1 |
+| **`Tag7-Nachmittag-Arbeitsblatt.pdf`** | **13:00 bis 15:30: Empfehlung, Rechte, Bild** |
 | `Tag7-Anleitung-OpenBot-anmelden-und-Claude-verbinden.pdf` | freiwillig |
 | `abteilungsmappe/` | Aufträge, Bild-Prompts und leere Vorlagen |
 
