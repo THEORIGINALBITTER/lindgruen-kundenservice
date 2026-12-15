@@ -15,6 +15,7 @@ Lindgrün Haustechnik GmbH ist erfunden. Recherchiert wird in echten, öffentlic
 | `Tag7-Folie-Warum-Recherche-mit-KI.pdf` | warum wir heute mit KI recherchieren |
 | `Tag7-Folie-Vergleich-Google-KI.pdf` | Google und KI-Recherche im Vergleich |
 | `Tag7-Folie-Gruppen.pdf` | Einteilung: welche Gruppe, welche Abteilung |
+| `Tag7-Arbeitsfolie-true-oder-false.pdf` | Gruppenarbeit: prüfen, freigeben, Empfehlung schreiben |
 | **`Tag7-Vormittag-Arbeitsblatt.pdf`** | **09:00 bis 12:00: Inhalt und Aufgaben in einem Blatt** |
 | `Tag7-Arbeitsblatt-Abteilungsmappe.pdf` | Nachmittag, ab Teil B1 |
 | `Tag7-Anleitung-OpenBot-anmelden-und-Claude-verbinden.pdf` | freiwillig |
