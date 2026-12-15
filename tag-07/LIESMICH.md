@@ -3,17 +3,16 @@
 Lindgrün Haustechnik GmbH ist erfunden. Recherchiert wird in echten, öffentlichen Quellen.
 
 ## So startest du
-1. [Abteilungsmappe als ZIP herunterladen](https://github.com/THEORIGINALBITTER/lindgruen-kundenservice/raw/main/tag-07/student/Lindgruen-Abteilungsmappe-Tag07.zip) und entpacken.
-2. Den Ordner `abteilungsmappe` in deinen Ordner `lindgruen` legen.
-3. [Arbeitsblatt für den Vormittag](student/Tag7-Vormittag-Arbeitsblatt.pdf) öffnen.
+1. [**Komplettpaket für heute herunterladen (ZIP)**](https://github.com/THEORIGINALBITTER/lindgruen-kundenservice/raw/main/tag-07/student/Tag07-Student-komplett.zip) und entpacken.
+2. `START-HIER.txt` öffnen und den Schritten folgen.
 
 ## Ordner `student`
 | Datei | Wofür |
 |---|---|
+| **`Tag07-Student-komplett.zip`** | **alles für heute in einem Paket** |
 | `Tag7-Folien-Student.pdf` | Folien zum Mitlesen |
 | **`Tag7-Vormittag-Arbeitsblatt.pdf`** | **09:00 bis 12:00: Inhalt und Aufgaben in einem Blatt** |
 | `Tag7-Arbeitsblatt-Abteilungsmappe.pdf` | Nachmittag, ab Teil B1 |
-| `Tag7-Arbeitsblatt-Recherche-mit-Belegen.pdf` | Kurzfassung nur für Aufgabe 1 |
 | `Tag7-Anleitung-OpenBot-anmelden-und-Claude-verbinden.pdf` | freiwillig |
 | `abteilungsmappe/` | Aufträge, Bild-Prompts und leere Vorlagen |
 
