@@ -10,8 +10,9 @@ Lindgrün Haustechnik GmbH ist erfunden. Recherchiert wird in echten, öffentlic
 ## Was drin ist
 | Datei | Wofür |
 |---|---|
-| `Tag7-Arbeitsblatt-Recherche-mit-Belegen.pdf` | Basis-Übung, 09:35 bis 10:20 |
-| `Tag7-Arbeitsblatt-Abteilungsmappe.pdf` | Gruppenarbeit, Teil A und Teil B |
+| **`Tag7-Vormittag-Arbeitsblatt.pdf`** | **Vormittag, 09:00 bis 12:00: Inhalt und Aufgaben in einem Blatt** |
+| `Tag7-Arbeitsblatt-Recherche-mit-Belegen.pdf` | Kurzfassung nur für die Basis-Übung |
+| `Tag7-Arbeitsblatt-Abteilungsmappe.pdf` | Nachmittag, ab Teil B1 |
 | `Tag7-Anleitung-OpenBot-anmelden-und-Claude-verbinden.pdf` | Anmelden, Claude verbinden, MCP anschließen |
 | `abteilungsmappe/auftraege/` | Rechercheaufträge zum Kopieren |
 | `abteilungsmappe/bild-prompts/` | Beispiel-Prompts, falls ihr nicht weiterkommt |
