@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recherche Lindgrün · Tag 07</title><style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--flaeche:light-dark(#fff,#1f2124);--ink:light-dark(#111,#f1f1f1);--leise:light-dark(#55585e,#a9adb5);--linie:light-dark(#cfd2d6,#383b40);--akzent:light-dark(#c73c00,#ff7a3d);--aufakzent:light-dark(#fff,#141517)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,-apple-system,"Segoe UI",Roboto,sans-serif}
+#titel>div,#uebersicht,main,#tabelle,#ablauf,#ohne,#warum,#gelernt,#ordner{max-width:1240px;margin:auto;padding:24px max(16px,3vw)}
+html{scroll-padding-top:110px;overflow-anchor:none}
+#titel{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--linie)}
+#titel>div{padding-block:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px}
+#titel .filter{margin:0;gap:6px}#titel nav button{padding:8px 10px;font-size:15px}
+#ablauf>h2,#ohne>h2,#warum>h2,#gelernt>h2,#ordner>h2{margin-bottom:6px}
+#ohne>h2:not(:first-child),#warum>h2:not(:first-child),#gelernt>h2:not(:first-child),#ordner>h2:not(:first-child){margin-top:40px}
+.weg{margin:28px 0 -12px;font-size:18px}
+.paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.paar section{background:var(--flaeche);border-radius:12px;padding:16px 20px}
+.paar h3{margin:0 0 10px;font-size:18px}
+#o-json{font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}
+#ohne table,#warum table,#ordner table{min-width:640px}
+#ohne .rahmen,#warum .rahmen,#ordner .rahmen{margin:12px 0}
+:is(#ohne,#warum) :is(th,td){width:36%}:is(#ohne,#warum) :is(th,td):first-child{width:28%}
+.vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.vier .frage{font-weight:600}
+.nabe{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,5fr);gap:40px 36px;align-items:center;margin-top:20px}
+.stapel{position:relative;display:grid;gap:10px}
+.ziele{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kasten.mitte{background:var(--ink);color:var(--bg);border-color:var(--ink);text-align:center;padding:28px 18px}
+.kasten.mitte h3{font-size:30px}
+.kasten.mitte::after{color:var(--ink)}
+.ordnerpaar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:start;margin-top:12px}
+#baum,#o-detail{background:var(--flaeche);border-radius:12px;padding:16px 20px}
+#baum button{display:flex;align-items:center;gap:10px;width:100%;min-height:32px;padding:2px 8px;border-color:transparent;border-radius:6px;background:none;text-align:left;font:15px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#baum button:hover{border-color:var(--linie)}
+#baum button[aria-current=true]{background:var(--ink);color:var(--bg)}
+#baum button.blass{opacity:.35}
+#baum .ordner{font-weight:700}
+.marke{font:600 13px/1.5 Geist,-apple-system,"Segoe UI",Roboto,sans-serif;border:1px solid currentColor;border-radius:5px;padding:0 6px;margin-left:auto;flex:none}
+.marke.t-json{color:var(--akzent)}
+#baum [aria-current=true] .marke{color:inherit}
+#o-detail{position:sticky;top:110px}
+#o-detail h3{margin:0;font:600 18px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+#o-inhalt{max-height:45vh;overflow:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:14px 0 0}
+#ordner code{font-family:ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.merksatz{font-size:22px;line-height:1.35;font-weight:600;margin:20px 0 0;max-width:34em}
+details{background:var(--flaeche);border:1px solid var(--linie);border-radius:10px;margin-top:8px;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;min-height:44px}
+summary:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+details p{padding-bottom:14px}
+.schaubild{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 36px;margin-top:24px}
+.kasten{position:relative;background:var(--flaeche);border:1px solid var(--linie);border-radius:12px;padding:14px 16px;font-size:15px}
+.kasten h3{margin:0;font-size:18px}
+.kasten code{color:var(--leise);font-size:13px;overflow-wrap:anywhere}
+.kasten p{margin-top:6px}
+.kasten .bsp{border-top:1px solid var(--linie);margin-top:10px;padding-top:8px}
+.kasten::after,.stapel::after{position:absolute;font-size:26px;line-height:1;font-weight:600}
+.weiter::after{content:"→";right:-32px;top:50%;translate:0 -50%}
+.runter::after{content:"↓";bottom:-34px;left:50%;translate:-50% 0}
+.kasten h3 button{all:unset;cursor:pointer}
+.kasten h3 button::after{content:"";position:absolute;inset:0;border-radius:11px}
+.kasten h3 button:focus-visible::after{outline:3px solid var(--akzent);outline-offset:3px}
+.kasten:has(button):hover{background:color-mix(in srgb,var(--flaeche),var(--ink) 8%)}
+dialog{width:min(820px,calc(100vw - 32px));max-height:85vh;border:1px solid var(--linie);border-radius:14px;background:var(--flaeche);color:var(--ink);padding:20px 24px}
+dialog::backdrop{background:rgb(0 0 0/.6)}
+a{color:inherit;text-underline-offset:3px}
+a:hover{color:var(--akzent)}
+a:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+#folien{margin-top:36px}
+#folienliste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#folienliste a{display:block;background:var(--flaeche);border:1px solid var(--linie);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+#folienliste a:last-child:nth-child(odd){grid-column:1/-1}
+#folienliste a:hover{border-color:var(--ink)}
+#folienliste b{display:block;text-decoration:underline;text-underline-offset:3px}
+#f-folie{margin-top:12px}
+.fensterkopf{display:flex;justify-content:space-between;align-items:center;gap:16px}
+dialog .filter{margin:14px 0 0}
+#f-pfad{margin:12px 0 8px}
+#f-text{max-height:55vh;overflow:auto;margin:0;font:14px/1.55 ui-monospace,Menlo,monospace}
+.regel{border:2px dashed var(--leise)}
+.notfall{border:2px solid var(--akzent)}
+.notfall::after{color:var(--akzent)}
+.abzweig::before{content:"↓";position:absolute;top:-36px;left:50%;translate:-50% 0;font-size:26px;line-height:1;font-weight:600;color:var(--akzent)}
+.s1{grid-column:1}.s2{grid-column:2}.s3{grid-column:3}.s4{grid-column:4}.s5{grid-column:5}
+.z1{grid-row:1}.z2{grid-row:2}.z3{grid-row:3}
+.nurhoch{grid-column:1/3;grid-row:3;align-self:center}
+#uebersicht{padding-block:0}
+#eingang{max-width:1240px;margin:auto;padding:24px max(16px,3vw) 0}
+#eingang>div{background:var(--flaeche);border:2px solid var(--akzent);border-radius:12px;padding:16px 20px}
+#eingang h2{font-size:18px}
+.neu{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;border-top:1px solid var(--linie);margin-top:12px;padding-top:12px}
+.neu p{flex:1 1 20em;overflow-wrap:anywhere}
+.haupt{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+#p-mail{max-height:24vh;overflow:auto;margin-top:14px}
+#pruefen dl{margin-bottom:16px}
+h1{font-size:30px;line-height:1.1;margin:0 0 4px;font-weight:600}
+h2{font-size:22px;line-height:1.2;margin:0}
+h3{font-size:16px;margin:24px 0 8px}
+p{margin:0}
+.leise{color:var(--leise)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+button{font:inherit;color:inherit;background:var(--flaeche);border:1px solid var(--linie);border-radius:8px;min-height:44px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#nullknopf{margin-left:auto}
+#nullknopf[aria-pressed=true]{background:var(--akzent);color:var(--aufakzent);border-color:var(--akzent)}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+#liste{display:grid;gap:10px}
+#liste button{text-align:left;padding:14px 16px;display:grid;gap:2px}
+#liste button[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.kopf{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.hoch,.fehlt{color:var(--akzent);font-weight:600}
+#detail{background:var(--flaeche);border-radius:12px;padding:clamp(16px,3vw,28px)}
+dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 16px;margin:16px 0 0}
+dt{color:var(--leise)}
+dd{margin:0;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--bg);border-radius:8px;padding:16px;margin:0 0 12px}
+.zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 12px}
+.zahlen div,.diagramme section,.rahmen{background:var(--flaeche);border-radius:12px;padding:16px 20px}
+.zahlen b{display:block;font-size:36px;line-height:1.1;font-weight:600}
+.diagramme{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.diagramme h2,#tabelle h2{font-size:18px;margin-bottom:12px}
+.balken{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:10px;align-items:center;min-height:30px}
+.balken:hover{background:var(--bg)}
+.balken span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.spur{height:14px;border-left:1px solid var(--linie)}
+.spur i{display:block;height:100%;background:var(--leise);border-radius:0 4px 4px 0}
+.spur i.warn{background:var(--akzent)}
+#tabelle{padding-top:0}
+.rahmen{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--linie)}
+th{color:var(--leise);font-weight:500}
+tr:last-child td{border-bottom:0}
+@media(max-width:900px){.diagramme{grid-template-columns:minmax(0,1fr)}.zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.nabe{grid-template-columns:minmax(0,1fr);max-width:560px}.vier{grid-template-columns:repeat(2,minmax(0,1fr))}.schaubild{grid-template-columns:minmax(0,1fr);max-width:560px}.schaubild>*{grid-column:1;grid-row:auto}
+.weiter::after{content:"↓";right:auto;left:50%;top:auto;bottom:-34px;translate:-50% 0}.plus::after{content:"+"}.abzweig::before{content:none}}
+@media(max-width:700px){.ordnerpaar{grid-template-columns:minmax(0,1fr)}#o-detail{position:static}#titel nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding:4px}#titel nav button{flex:none}.paar{grid-template-columns:minmax(0,1fr)}#folienliste{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:150px}h1{font-size:24px}main{grid-template-columns:minmax(0,1fr)}#nullknopf{margin-left:0}}
+@media(max-width:460px){.ziele,.vier{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}}
+
+.gut{color:light-dark(#1d6b45,#6fd3a0);font-weight:600}.spur i.ok{background:light-dark(#1d6b45,#6fd3a0)}
+#ohne table,#warum table{min-width:560px}:is(#ohne,#warum) :is(th,td){width:auto}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.knoepfe button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#laden{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}#meldung{flex:1 1 16em}
+#empf{max-width:1240px;margin:auto;padding:0 max(16px,3vw) 40px}#empf>div{background:var(--flaeche);border-radius:12px;padding:16px 20px}#empf li{margin:8px 0;overflow-wrap:anywhere}
+#ablauf>h2:not(:first-child){margin-top:40px}pre.code{font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=file]:focus-visible+button{outline:3px solid var(--akzent)}
+</style></head><body>
+<header id="titel"><div><div><h1>Recherche Lindgrün</h1><p class="leise">Tag 07 · Was ist geprüft, was noch nicht?</p></div><nav class="filter" aria-label="Ansicht"><button data-tab="dashboard" aria-pressed="true">Dashboard</button><button data-tab="ablauf" aria-pressed="false">So funktioniert es</button><button data-tab="ohne" aria-pressed="false">Ohne Prüfung</button><button data-tab="warum" aria-pressed="false">Welcher Weg?</button><button data-tab="gelernt" aria-pressed="false">Heute gelernt</button><button data-tab="ordner" aria-pressed="false">Ordnersystem</button></nav></div></header>
+<div data-seite="dashboard">
+<section id="uebersicht">
+<div id="laden"><input type="file" id="datei" accept=".json,application/json" aria-label="Eigene recherche.json laden"><button class="haupt" id="b-laden">Eigene recherche.json laden</button><button id="b-sichern">Stand als Datei speichern</button><p class="leise" id="meldung" role="status">Zu sehen ist ein Beispiel aus dem Unterricht. Aussage 3 behauptet absichtlich zu viel.</p></div>
+<div class="zahlen" id="zahlen"></div>
+<div class="diagramme"><section><h2>Stand der Prüfung</h2><div id="d1"></div></section><section><h2>Woher die Aussagen kommen</h2><div id="d2"></div></section><section><h2>Was bei den Quellen fehlt</h2><div id="d3"></div></section></div>
+<div class="filter" id="filter"></div><p class="leise" id="anzahl" style="margin-top:12px"></p></section>
+<main><div id="liste"></div><section id="detail" aria-live="polite"></section></main>
+<section id="empf"><div><h2>Das darf in die Empfehlung</h2><p class="leise" style="margin-top:4px">Nur Aussagen mit true. Ändert ihr oben eine Prüfung, ändert sich auch diese Liste.</p><div id="e-liste"></div></div></section>
+</div>
+<section id="ablauf" data-seite="ablauf" hidden><h2>Von der Frage zur Empfehlung</h2><p>Gestern kam eine Mail herein, heute ist es eine Frage. Das Ergebnis ist wieder JSON, und wieder prüft ein Mensch.</p>
+<div class="schaubild"><div class="kasten  weiter s1 z1"><h3>1. Frage</h3><p>Eine Abteilung will etwas entscheiden.</p><p class="bsp">Welche Förderung gibt es für eine Wärmepumpe?</p></div><div class="kasten  weiter s2 z1"><h3>2. Claude sucht</h3><p>Sammelt im Web Aussagen und nennt zu jeder den Link.</p><p class="bsp">Was nicht belegt ist, fehlt in der Liste.</p></div><div class="kasten  weiter s3 z1"><h3>3. JSON</h3><p>Immer vier Felder: aussage, quelle, stand, geprueft.</p><p class="bsp">geprueft: null</p></div><div class="kasten  weiter s4 z1"><h3>4. Du prüfst</h3><p>Link öffnen, Aussage suchen, Datum ansehen.</p><p class="bsp">Steht es dort? true oder false</p></div><div class="kasten   s5 z1"><h3>5. Empfehlung</h3><p>Claude schreibt nur mit dem, was true ist.</p><p class="bsp">Die KI sammelt, du gibst frei.</p></div></div>
+<h2>Wenn die KI mehr darf als lesen</h2><p>Für E-Mails, Kalender oder Tabellen braucht Claude ein Werkzeug. Das wird über MCP angeschlossen.</p>
+<div class="schaubild"><div class="kasten  weiter s1 z1"><h3>CLAUDE.md</h3><p>Die Hausregeln. Gelten immer.</p></div><div class="kasten  weiter s2 z1"><h3>Skill</h3><p>Die Anleitung: So geht es.</p></div><div class="kasten  weiter s3 z1"><h3>Agent</h3><p>Der Mitarbeiter, der es ausführt.</p></div><div class="kasten  weiter s4 z1"><h3>Konnektor</h3><p>Die Verbindung nach draußen, über MCP.</p></div><div class="kasten   s5 z1"><h3>Dein Ja</h3><p>Senden, ändern, löschen: nur mit Freigabe.</p></div></div>
+<p style="margin-top:20px"><b class="hoch">Achtung bei echten Daten:</b> Was ein Werkzeug holt, geht zum Lesen auch an das Sprachmodell im Internet.</p></section>
+<section id="ohne" data-seite="ohne" hidden><h2>Was passiert ohne Prüfung?</h2><p>Die Recherche ist dieselbe. Der Unterschied ist, ob jemand die Links geöffnet hat.</p>
+<h3 class="weg hoch">Ohne Prüfung</h3><div class="schaubild"><div class="kasten notfall weiter s1 z1"><h3>1. KI sucht</h3><p>Liefert zehn Aussagen mit Link.</p></div><div class="kasten notfall weiter s2 z1"><h3>2. Sieht gut aus</h3><p>Die Links sind echt, das Thema passt.</p></div><div class="kasten notfall weiter s3 z1"><h3>3. Übernehmen</h3><p>Alles kommt in die Vorlage.</p></div><div class="kasten notfall weiter s4 z1"><h3>4. Fehler</h3><p>Eine Aussage steht gar nicht auf der Seite.</p></div><div class="kasten notfall  s5 z1"><h3>5. Folge</h3><p>Lindgrün verspricht dem Kunden etwas Falsches.</p></div></div>
+<h3 class="weg">Mit Prüfung</h3><div class="schaubild"><div class="kasten  weiter s1 z1"><h3>1. KI sucht</h3><p>Dieselben zehn Aussagen.</p></div><div class="kasten  weiter s2 z1"><h3>2. Link öffnen</h3><p>Drei wichtige Aussagen nachsehen.</p></div><div class="kasten  weiter s3 z1"><h3>3. Eintragen</h3><p>true oder false.</p></div><div class="kasten  weiter s4 z1"><h3>4. Aussortieren</h3><p>Was false ist, fliegt raus.</p></div><div class="kasten   s5 z1"><h3>5. Folge</h3><p>In der Vorlage steht nur Geprüftes.</p></div></div>
+<h2>Typische Fallen</h2><div class="rahmen" tabindex="0" role="region" aria-label="Tabelle"><table><thead><tr><th>Falle</th><th>Woran man sie erkennt</th><th>Was tun?</th></tr></thead><tbody><tr><td>Die Seite ist echt, die Aussage steht dort nicht</td><td>Suche mit Strg + F findet nichts</td><td>false eintragen</td></tr><tr><td>Die Angabe ist veraltet</td><td>Datum der Seite ist alt oder fehlt</td><td>neuere Quelle suchen</td></tr><tr><td>Werbung statt Beleg</td><td>Der Anbieter lobt sich selbst</td><td>als Anbieterangabe kennzeichnen</td></tr><tr><td>Ähnliche Zahl, anderes Thema</td><td>besetzte statt unbesetzte Stellen</td><td>genau lesen, sonst null</td></tr></tbody></table></div>
+<p class="merksatz">Eine Quelle, die du nicht geöffnet hast, ist keine Quelle.</p></section>
+<section id="warum" data-seite="warum" hidden><h2>Google, Claude oder Claude Code?</h2><p>Es gibt nicht das eine richtige Werkzeug. Es kommt darauf an, wo die Antwort liegt.</p>
+<div class="rahmen" tabindex="0" role="region" aria-label="Tabelle"><table><thead><tr><th>Frage</th><th>Google</th><th>Claude mit Websuche</th><th>Claude Code mit Ordner</th></tr></thead><tbody><tr><td>Woher kommt die Antwort?</td><td>Webseiten</td><td>aus dem Internet</td><td>aus euren Dateien</td></tr><tr><td>Wer liest?</td><td>du</td><td>die KI</td><td>die KI</td></tr><tr><td>Gut für</td><td>eine schnelle Tatsache</td><td>aktuelle Themen</td><td>Wissen der eigenen Firma</td></tr><tr><td>Wer prüft?</td><td><b>du</b></td><td><b>du</b></td><td><b>du</b></td></tr></tbody></table></div>
+<h2>Teste dich: Welcher Weg passt?</h2><p class="leise">Erst selbst überlegen, dann aufklappen.</p>
+<details><summary>Wie lautet die Telefonnummer der KfW?</summary><p><b>Google.</b> Eine einzelne Tatsache, schnell gefunden.</p></details><details><summary>Welche Förderung gibt es 2026 für Wärmepumpen?</summary><p><b>Claude mit Websuche.</b> Mehrere Seiten müssen gelesen und verglichen werden. Danach prüfen.</p></details><details><summary>Welche Regeln gelten für unseren Notdienst?</summary><p><b>Claude Code mit Ordner.</b> Das steht nur in den eigenen Dateien.</p></details>
+<h2>Teste dich: lesen oder schreiben?</h2>
+<details><summary>Förderseiten lesen</summary><p><b>Lesen.</b> Keine Freigabe nötig.</p></details><details><summary>Auf eine Bewertung antworten</summary><p><b>Schreiben.</b> Ein Mensch gibt vorher frei.</p></details><details><summary>Eine alte Datei löschen</summary><p><b>Schreiben.</b> Löschen ändert etwas, also nur mit deinem Ja.</p></details></section>
+<section id="gelernt" data-seite="gelernt" hidden><h2>Das haben wir heute gelernt</h2><p>In fünf Schritten: Die KI arbeitet, der Mensch entscheidet.</p>
+<div class="schaubild"><div class="kasten  weiter s1 z1"><h3>1. Genau fragen</h3><p>Ein guter Auftrag hat sechs Teile.</p><p class="bsp"><b>Eine Frage, klar begrenzt.</b></p></div><div class="kasten  weiter s2 z1"><h3>2. Suchen lassen</h3><p>Die KI liefert JSON mit einer Quelle je Aussage.</p><p class="bsp"><b>Ohne Link kein Beleg.</b></p></div><div class="kasten  weiter s3 z1"><h3>3. Prüfen</h3><p>Link, Stelle, Datum, Original.</p><p class="bsp"><b>true oder false trägt nur ein Mensch ein.</b></p></div><div class="kasten  weiter s4 z1"><h3>4. Rechte setzen</h3><p>Lesen ist meist erlaubt, Schreiben braucht ein Ja.</p><p class="bsp"><b>So wenig Rechte wie nötig.</b></p></div><div class="kasten   s5 z1"><h3>5. Bild kennzeichnen</h3><p>Am Nachmittag: erzeugen, prüfen, beschriften.</p><p class="bsp"><b>„Bild: KI-generiert“ steht dabei.</b></p></div></div>
+<h2>null, true und false</h2><div class="rahmen" tabindex="0" role="region" aria-label="Tabelle"><table><thead><tr><th>Wert</th><th>Gestern: Mails</th><th>Heute: geprueft</th></tr></thead><tbody><tr><td><b>null</b></td><td>Angabe fehlt</td><td>noch nicht geprüft</td></tr><tr><td><b>true</b></td><td>ja</td><td>geprüft, steht auf der Seite</td></tr><tr><td><b>false</b></td><td>nein</td><td>geprüft, steht dort nicht</td></tr></tbody></table></div>
+<p style="margin-top:12px">Die drei Wörter sind Standard in JSON. Was sie im Feld „geprueft“ bedeuten, haben wir selbst festgelegt.</p>
+<h2>Warum das morgen wichtig ist</h2><div class="paar"><section><h3>Morgen</h3><p>Mehrere Agenten teilen sich die Arbeit und geben sich Ergebnisse als JSON weiter. Einer davon prüft.</p></section><section><h3>In Modul 2</h3><p>Ein Ablauf liest true oder false und entscheidet, was als Nächstes passiert.</p></section></div>
+<p class="merksatz">Die KI sammelt, du gibst frei.</p></section>
+<section id="ordner" data-seite="ordner" hidden><h2>Wo liegt was? Die Abteilungsmappe</h2><p>Das sind die Vorlagen von heute. Klick links auf eine Datei zeigt, was darin steht.</p><div class="ordnerpaar"><div id="baum"></div><div id="o-detail" aria-live="polite"><h3 id="o-name"></h3><p id="o-info" style="margin-top:8px"></p><pre id="o-inhalt" tabindex="0"></pre></div></div>
+<p class="merksatz">Ein Ordner für alles von heute. Diesen Ordner gebt ihr am Ende ab.</p></section>
+<script>
+const $=s=>document.querySelector(s),BSP=[{"aussage": "Label bietet laut fuer-gruender.de eine Aufgabenverwaltung mit Ticketsystem und ein Kundendienstmodul.", "quelle": "https://www.fuer-gruender.de/wissen/unternehmen-fuehren/buchhaltung/handwerker-software-vergleich/handwerkersoftware-shk/", "stand": "2026-11-04", "geprueft": true}, {"aussage": "Trusted.de führt Meisterwerk als beste Software für Betriebe mit Wartungs- und Serviceaufträgen.", "quelle": "https://trusted.de/handwerkersoftware", "stand": "2026-03-09", "geprueft": true}, {"aussage": "openHandwerk enthält ein Ticketsystem für das gemeinsame Service-Postfach.", "quelle": "https://www.lexware.de/partner/openhandwerk/", "stand": null, "geprueft": false}, {"aussage": "Helpdesk-Software macht aus Anfragen Tickets mit einer zuständigen Person.", "quelle": "https://www.drweb.de/helpdesk-software-vergleich/", "stand": "2026-10-18", "geprueft": null}],DAT={"bild-briefing.md": "# Bild-Briefing · Abteilung: \n\n| Teil | Frage | Unsere Antwort |\n|---|---|---|\n| Motiv | Was ist zu sehen? | |\n| Stil | Foto oder Illustration? | |\n| Komposition | Ausschnitt, Blick, Licht | |\n| Format | z. B. 16:9 | |\n| Marke | Farben und Stimmung in Worten | |\n| Ausschlüsse | Menschen, Schrift, Logos | |\n\nFertiger Prompt:\n\nWerkzeug und Datum:\n", "recherche.json": "[\n  {\n    \"aussage\": null,\n    \"quelle\": null,\n    \"stand\": null,\n    \"geprueft\": null\n  },\n  {\n    \"aussage\": null,\n    \"quelle\": null,\n    \"stand\": null,\n    \"geprueft\": null\n  },\n  {\n    \"aussage\": null,\n    \"quelle\": null,\n    \"stand\": null,\n    \"geprueft\": null\n  }\n]\n", "rechte-steckbrief.md": "# Rechte-Steckbrief · Abteilung: \n\n| Frage | Unsere Antwort |\n|---|---|\n| Welches Werkzeug? | |\n| Wofür braucht die Abteilung es? | |\n| Lesen oder schreiben? | |\n| Wer gibt frei, bevor etwas rausgeht? | |\n| Was wäre das Schlimmste ohne Freigabe? | |\n\nRegel: Senden, Ändern und Löschen nur nach Freigabe durch einen Menschen.\n", "freigabe-checkliste.md": "# Freigabe-Checkliste\n\nFreigegeben erst bei sechs Mal Ja.\n\n| Punkt | Frage | Bild ja/nein | Clip ja/nein |\n|---|---|---|---|\n| Motiv | Fachlich richtig, z. B. Rohre und Anschlüsse? | | |\n| Personen | Kein echtes Gesicht, keine echte Stimme? | | |\n| Schrift und Logo | Keine unsinnige Schrift, kein fremdes Logo? | | |\n| Kennzeichnung | „Bild: KI-generiert“ steht sichtbar dabei? | | |\n| Ablage | Prompt, Werkzeug und Datum notiert? | | |\n| Zweite Person | Hat jemand anderes aus der Gruppe geprüft? | | |\n\nGeprüft von:\n\nKennzeichnung: Bild: KI-generiert (Futureway AI, Dezember 2026)\n", "bild-prompts/personal.txt": "Sachliches Foto bei hellem Werkstattlicht: eine aufgeräumte Werkbank\nmit offenem Werkzeugkoffer, dahinter eine Heizungsanlage.\nLeicht erhöhter Blick, Werkzeugkoffer links, rechts freie Fläche.\nFarbstimmung: Weiß und Grau mit Akzenten in Grün und warmem Holz.\nQuerformat 16:9.\nOhne Menschen, ohne Schrift, ohne Logos oder Markennamen.\n", "bild-prompts/vertrieb.txt": "Sachliches Foto bei natürlichem Tageslicht: eine moderne Wärmepumpe\nan der Seitenwand eines hellen Einfamilienhauses, gepflegter Rasen.\nHalbtotale auf Augenhöhe, Gerät im linken Drittel, rechts freie Fläche.\nFarbstimmung: Weiß und Grau mit Akzenten in Grün und warmem Holz.\nQuerformat 16:9.\nOhne Menschen, ohne Schrift, ohne Logos oder Markennamen.\n", "bild-prompts/marketing.txt": "Sachliches Foto bei warmem Herbstlicht: eine saubere Heizungsanlage\nin einem hellen Technikraum, durch das Fenster buntes Herbstlaub.\nHalbtotale auf Augenhöhe, Anlage rechts, links freie Fläche.\nFarbstimmung: Weiß und Grau mit Akzenten in Grün und warmem Holz.\nQuerformat 16:9.\nOhne Menschen, ohne Schrift, ohne Logos oder Markennamen.\n", "bild-prompts/qm.txt": "Flache Illustration mit vier einfachen Symbolen von links nach rechts,\nverbunden durch Pfeile: Telefon, Klemmbrett, Schraubenschlüssel, Haken.\nGroßer Abstand, ruhiger heller Hintergrund, oben freie Fläche.\nFarbstimmung: Weiß und Grau mit Akzenten in Grün und warmem Holz.\nQuerformat 16:9.\nOhne Menschen, ohne Schrift, ohne Logos oder Markennamen.\n", "medien/LIESMICH.txt": "Hier kommen euer Bild und der Clip hinein.\nBeispielname: 2026-12-15_vertrieb_bild.png\n", "auftraege/personal.txt": "Frage: Wie steht es 2026 um unbesetzte Ausbildungsplätze als Anlagenmechaniker:in SHK?\nZweck: Vorlage für die Abteilung Personal der Lindgrün Haustechnik GmbH (fiktiv)\nStand und Region: 2026, Deutschland\nQuellen: Bundesagentur für Arbeit, BIBB, Statistisches Bundesamt, ZVSHK\nAusschlüsse: Werbung ohne Autor, älter als 2024 (Gesetze: geltende Fassung)\nAusgabe: nur eine JSON-Liste, je Aussage ein Eintrag:\n  aussage, quelle (Link), stand, geprueft\nSetze geprueft immer auf null.\nWas du nicht belegen kannst, lässt du weg.\n", "auftraege/basis.txt": "Frage: Welche Software nutzen Handwerksbetriebe für ein\ngemeinsames Service-Postfach bzw. Ticketsystem?\nZweck: Vorlage für die Serviceleitung von Lindgrün (fiktiv)\nStand und Region: 2026, Deutschland\nQuellen: Anbieter, Verbände, Fachpresse\nAusschlüsse: Werbung ohne Autor, älter als 2024\nAusgabe: nur eine JSON-Liste, je Aussage ein Eintrag:\n  aussage, quelle (Link), stand, geprueft\nSetze geprueft immer auf null.\nWas du nicht belegen kannst, lässt du weg.\n", "auftraege/vertrieb.txt": "Frage: Welche Förderung gibt es 2026 in Deutschland für den Tausch einer Ölheizung gegen eine Wärmepumpe?\nZweck: Vorlage für die Abteilung Vertrieb der Lindgrün Haustechnik GmbH (fiktiv)\nStand und Region: 2026, Deutschland\nQuellen: KfW, Bundesministerien, Verbände, Verbraucherzentrale\nAusschlüsse: Werbung ohne Autor, älter als 2024 (Gesetze: geltende Fassung)\nAusgabe: nur eine JSON-Liste, je Aussage ein Eintrag:\n  aussage, quelle (Link), stand, geprueft\nSetze geprueft immer auf null.\nWas du nicht belegen kannst, lässt du weg.\n", "auftraege/marketing.txt": "Frage: Auf welchen Bewertungsportalen suchen Kundinnen und Kunden 2026 nach Handwerksbetrieben?\nZweck: Vorlage für die Abteilung Marketing der Lindgrün Haustechnik GmbH (fiktiv)\nStand und Region: 2026, Deutschland\nQuellen: Studien, Umfragen mit Methode, Verbände, Portale selbst nur als Hinweis\nAusschlüsse: Werbung ohne Autor, älter als 2024 (Gesetze: geltende Fassung)\nAusgabe: nur eine JSON-Liste, je Aussage ein Eintrag:\n  aussage, quelle (Link), stand, geprueft\nSetze geprueft immer auf null.\nWas du nicht belegen kannst, lässt du weg.\n", "auftraege/qm.txt": "Frage: Welche Fristen gelten, wenn eine Kundin eine Heizungsreparatur reklamiert?\nZweck: Vorlage für die Abteilung QM der Lindgrün Haustechnik GmbH (fiktiv)\nStand und Region: 2026, Deutschland\nQuellen: Gesetzestext, Behörden, Verbraucherzentrale, Kammern\nAusschlüsse: Werbung ohne Autor, älter als 2024 (Gesetze: geltende Fassung)\nAusgabe: nur eine JSON-Liste, je Aussage ein Eintrag:\n  aussage, quelle (Link), stand, geprueft\nSetze geprueft immer auf null.\nWas du nicht belegen kannst, lässt du weg.\n"},INFO={"auftraege": "Der Auftrag für Claude. Jede Abteilung hat ihre eigene Datei.", "bild-prompts": "Beispiel für den Bild-Prompt am Nachmittag.", "medien": "Hier kommen Bild und Clip hinein.", "recherche.json": "Euer Ergebnis. Claude füllt es, ihr tragt true oder false ein.", "rechte-steckbrief.md": "Was darf das Werkzeug, und wer gibt frei?", "bild-briefing.md": "Sechs Angaben, bevor ihr ein Bild erzeugt.", "freigabe-checkliste.md": "Sechs Fragen, bevor ein Bild verwendet wird."};
+let D=BSP.map(x=>({...x})),F='alle',W=0;
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
+const art=x=>x.geprueft===true?'true':x.geprueft===false?'false':'null';
+const NAME={true:'bestätigt',false:'nicht belegt',null:'noch offen'},KL={true:'gut',false:'hoch',null:'leise'};
+const host=q=>{try{const u=new URL(q);return /^https?:$/.test(u.protocol)?u.hostname.replace(/^www\./,''):null}catch{return null}};
+function balken(z,l,max,kl){z.replaceChildren(...l.map(([n,w,c])=>{const r=el('div',null,'balken'),s=el('span',null,'spur'),i=el('i',null,c||'');i.style.width=(max?w/max*100:0)+'%';if(!w)i.style.display='none';s.append(i);r.append(el('span',n),s,el('span',w));return r}))}
+function zeigen(){
+ const n=a=>D.filter(x=>art(x)===a).length;
+ $('#zahlen').replaceChildren(...[[D.length,'Aussagen insgesamt'],[n('true'),'bestätigt (true)'],[n('false'),'nicht belegt (false)'],[n('null'),'noch offen (null)']].map(([z,t])=>{const d=el('div');d.append(el('b',z),el('span',t,'leise'));return d}));
+ balken($('#d1'),[['true',n('true'),'ok'],['false',n('false'),'warn'],['null',n('null')]],D.length);
+ const h={};D.forEach(x=>{const k=host(x.quelle)||'ohne Link';h[k]=(h[k]||0)+1});
+ balken($('#d2'),Object.entries(h).sort((a,b)=>b[1]-a[1]).slice(0,6),D.length);
+ balken($('#d3'),[['Datum',D.filter(x=>!x.stand).length,'warn'],['Link',D.filter(x=>!host(x.quelle)).length,'warn']],D.length);
+ $('#filter').replaceChildren(...[['alle','Alle',D.length],['null','Noch offen',n('null')],['true','Bestätigt',n('true')],['false','Nicht belegt',n('false')]].map(([k,t,z])=>{const b=el('button',`${t} (${z})`);b.setAttribute('aria-pressed',F===k);b.onclick=()=>{F=k;zeigen()};return b}));
+ const s=D.map((x,i)=>i).filter(i=>F==='alle'||art(D[i])===F);if(!s.includes(W))W=s[0]??-1;
+ $('#anzahl').textContent=`${s.length} von ${D.length} Aussagen`;
+ $('#liste').replaceChildren(...s.map(i=>{const x=D[i],b=el('button'),k=el('span',null,'kopf');k.append(el('span','Aussage '+(i+1)),el('span',art(x),KL[art(x)]));b.append(k,el('span',x.aussage||'keine Angabe'));if(!x.stand)b.append(el('span','Datum fehlt','fehlt'));if(i===W)b.setAttribute('aria-current','true');b.onclick=()=>{W=i;zeigen()};return b}));
+ const d=$('#detail');d.replaceChildren();
+ if(W<0)d.append(el('p','Hier gibt es gerade keine Aussage.'));else{const x=D[W];d.append(el('h2','Aussage '+(W+1)));const l=el('dl');const z=(a,b)=>{const dd=el('dd');dd.append(b);l.append(el('dt',a),dd)};
+  z('Aussage',x.aussage||'keine Angabe');let q;if(host(x.quelle)){q=el('a',x.quelle);q.href=x.quelle;q.target='_blank';q.rel='noopener'}else q=el('span','keine Angabe','fehlt');z('Quelle',q);z('Stand',x.stand?x.stand:el('span','keine Angabe','fehlt'));z('Geprüft',el('span',art(x)+' · '+NAME[art(x)],KL[art(x)]));d.append(l,el('h3','Link geöffnet? Dann eintragen:'));
+  const k=el('div',null,'knoepfe');[[true,'true: steht dort'],[false,'false: steht dort nicht'],[null,'null: noch offen']].forEach(([w,t])=>{const b=el('button',t);b.setAttribute('aria-pressed',x.geprueft===w);b.onclick=()=>{x.geprueft=w;F='alle';zeigen()};k.append(b)});d.append(k)}
+ const g=D.filter(x=>x.geprueft===true),e=$('#e-liste');if(g.length){const u=el('ul');g.forEach(x=>{const li=el('li',x.aussage+' ');li.append(el('span','('+(host(x.quelle)||'ohne Link')+', Stand '+(x.stand||'unbekannt')+')','leise'));u.append(li)});e.replaceChildren(u)}else{const p=el('p','Noch nichts. Erst prüfen, dann empfehlen.','hoch');p.style.marginTop='12px';e.replaceChildren(p)}
+}
+$('#b-laden').onclick=()=>$('#datei').click();
+$('#datei').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const m=$('#meldung');try{
+ let j=JSON.parse((await f.text()).replace(/^\uFEFF/,''));if(!Array.isArray(j))throw Error('In der Datei steht keine Liste. Sie muss mit [ beginnen.');
+ j=j.filter(x=>x&&typeof x==='object'&&typeof x.aussage==='string'&&x.aussage.trim());if(!j.length)throw Error('Die Datei enthält noch keine Aussagen. Ist das die leere Vorlage?');
+ const fehler=j.filter(x=>![true,false,null,undefined].includes(x.geprueft)).length;
+ D=j.map(x=>({...x,geprueft:typeof x.geprueft==='boolean'?x.geprueft:null,quelle:typeof x.quelle==='string'?x.quelle:null,stand:x.stand==null?null:String(x.stand)}));F='alle';W=0;zeigen();
+ m.className='leise';m.textContent=`${f.name} geladen: ${D.length} Aussagen.`+(fehler?` Achtung: Bei ${fehler} stand etwas anderes als true, false oder null. Das zählt als noch offen.`:'')
+ }catch(e){m.className='hoch';m.textContent=e instanceof SyntaxError?'Die Datei ist kein gültiges JSON. Bitte Claude, sie zu reparieren.':e.message}ev.target.value=''};
+$('#b-sichern').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)+'\n'],{type:'application/json'}));a.download='recherche.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-seite]').forEach(s=>s.hidden=s.dataset.seite!==b.dataset.tab);scrollTo(0,0)});
+function datei(p,b){document.querySelectorAll('#baum button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','true');$('#o-name').textContent=p;$('#o-info').textContent=INFO[p]||INFO[p.split('/')[0]]||'';$('#o-inhalt').textContent=DAT[p]}
+(()=>{const o={};Object.keys(DAT).sort().forEach(p=>{const t=p.split('/');(o[t.length>1?t[0]:'']??=[]).push(p)});let erst;Object.keys(o).sort((a,b)=>(a==='')-(b==='')).forEach(k=>{if(k){const h=el('p',k+'/','ordner');h.style.cssText='padding:6px 8px;font-family:ui-monospace,Menlo,Consolas,monospace';$('#baum').append(h)}o[k].forEach(p=>{const b=el('button',p.split('/').pop());if(k)b.style.paddingLeft='32px';b.onclick=()=>datei(p,b);if(p==='recherche.json')erst=b;$('#baum').append(b)})});erst.click()})();
+zeigen();
+</script></body></html>

@@ -10,6 +10,7 @@ Lindgrün Haustechnik GmbH ist erfunden. Recherchiert wird in echten, öffentlic
 | Datei | Wofür |
 |---|---|
 | **`Tag07-Student-komplett.zip`** | **alles für heute in einem Paket** |
+| **`dashboard/index.html`** | **Dashboard: eigene recherche.json laden, prüfen, Heute gelernt** (nach dem Herunterladen doppelklicken) |
 | `Tag7-Folien-Student.pdf` | Folien zum Mitlesen |
 | `Tag7-Folie-Tagesablauf.pdf` | der Tag in vier Schritten |
 | `Tag7-Folie-Warum-Recherche-mit-KI.pdf` | warum wir heute mit KI recherchieren |
