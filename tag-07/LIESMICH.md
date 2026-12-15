@@ -15,6 +15,7 @@ Lindgrün Haustechnik GmbH ist erfunden. Recherchiert wird in echten, öffentlic
 | `Tag7-Folie-Warum-Recherche-mit-KI.pdf` | warum wir heute mit KI recherchieren |
 | `Tag7-Folie-Vergleich-Google-KI.pdf` | Google und KI-Recherche im Vergleich |
 | `Tag7-Schaubild-So-funktioniert-Recherche.pdf` | der ganze Weg auf einen Blick |
+| `Tag7-Vorlesung-Recherche-und-Werkzeuge.pdf` | Vorlesung, 10 Folien |
 | `Tag7-Folie-Gruppen.pdf` | Einteilung: welche Gruppe, welche Abteilung |
 | `Tag7-Folie-null-true-false.pdf` | was die drei Werte in JSON bedeuten |
 | `Tag7-Arbeitsfolie-true-oder-false.pdf` | Gruppenarbeit: prüfen, freigeben, Empfehlung schreiben |
@@ -27,6 +28,7 @@ Lindgrün Haustechnik GmbH ist erfunden. Recherchiert wird in echten, öffentlic
 | Datei | Wofür |
 |---|---|
 | `Tag7-Folien-Dozent-mit-Notizen.pdf` | dieselben Folien mit Notizen und Lösungen |
+| `Tag7-Vorlesung-Recherche-und-Werkzeuge-mit-Notizen.pdf` | dieselbe Vorlesung mit Notizen und Lösungen |
 | `Tag7-Vormittag-Sprechskript.pdf` | Sätze und Uhrzeiten, passend zu den Folien im Portal |
 | `Tag7-Dozentenleitfaden.pdf` | ganzer Tag, Lösungshinweise, Pannenhilfe |
 | `Tag7-Aufgabe-1-Schritt-fuer-Schritt.pdf` | Aufgabe 1 komplett durchgespielt |
