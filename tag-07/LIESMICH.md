@@ -16,6 +16,7 @@ Lindgrün Haustechnik GmbH ist erfunden. Recherchiert wird in echten, öffentlic
 | `Tag7-Folie-Vergleich-Google-KI.pdf` | Google und KI-Recherche im Vergleich |
 | `Tag7-Schaubild-So-funktioniert-Recherche.pdf` | der ganze Weg auf einen Blick |
 | `Tag7-Vorlesung-Recherche-und-Werkzeuge.pdf` | Vorlesung, 10 Folien |
+| `Tag7-Schaubild-MCP-und-E-Mail.pdf` | CLAUDE.md, Skill, Agent, Konnektor und MCP im Zusammenspiel |
 | `Tag7-Folie-Gruppen.pdf` | Einteilung: welche Gruppe, welche Abteilung |
 | `Tag7-Folie-null-true-false.pdf` | was die drei Werte in JSON bedeuten |
 | `Tag7-Arbeitsfolie-true-oder-false.pdf` | Gruppenarbeit: prüfen, freigeben, Empfehlung schreiben |
