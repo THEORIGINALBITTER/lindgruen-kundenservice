@@ -11,6 +11,7 @@ Lindgrün Haustechnik GmbH ist erfunden. Recherchiert wird in echten, öffentlic
 |---|---|
 | **`Tag07-Student-komplett.zip`** | **alles für heute in einem Paket** |
 | `Tag7-Folien-Student.pdf` | Folien zum Mitlesen |
+| `Tag7-Folie-Gruppen.pdf` | Einteilung: welche Gruppe, welche Abteilung |
 | **`Tag7-Vormittag-Arbeitsblatt.pdf`** | **09:00 bis 12:00: Inhalt und Aufgaben in einem Blatt** |
 | `Tag7-Arbeitsblatt-Abteilungsmappe.pdf` | Nachmittag, ab Teil B1 |
 | `Tag7-Anleitung-OpenBot-anmelden-und-Claude-verbinden.pdf` | freiwillig |
